@@ -4,6 +4,9 @@ Site institucional da **Pacons Construção Civil**, publicado a partir deste re
 
 **Repositório:** https://github.com/pacons-online/Pacons.git
 
+**Site (produção):** https://www.perconsconstrucoes.online
+**Site (Vercel):** https://percons.vercel.app
+
 ## Estrutura
 
 ```
@@ -16,7 +19,8 @@ Site institucional da **Pacons Construção Civil**, publicado a partir deste re
 
 Site estático de ficheiro único, sem build. Basta servir a raiz do repositório:
 
-- **GitHub Pages:** ativar em *Settings → Pages → Deploy from a branch → main / (root)*.
+- **Vercel (produção):** projeto ligado a este repositório (main). Domínio principal: `www.perconsconstrucoes.online`; apex redireciona para www.
+- **GitHub Pages (alternativo):** *Settings → Pages → Deploy from a branch → main / (root)*.
 - **Qualquer servidor estático:** apontar para `index.html`.
 
 Pré-visualização local:
