@@ -1,15 +1,53 @@
 {
   "rewrites": [
-    { "source": "/servicos", "destination": "/index.html" },
-    { "source": "/obras", "destination": "/index.html" },
-    { "source": "/sobre", "destination": "/index.html" },
-    { "source": "/orcamento", "destination": "/index.html" },
-    { "source": "/contacto", "destination": "/index.html" },
-    { "source": "/partilhar", "destination": "/index.html" },
-    { "source": "/aparencia", "destination": "/index.html" },
-    { "source": "/pesquisa", "destination": "/index.html" }
+    {
+      "source": "/servicos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/obras",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sobre",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/orcamento",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contacto",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/partilhar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/idioma",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/aparencia",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pesquisa",
+      "destination": "/index.html"
+    }
   ],
   "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "pacons.online" }], "destination": "https://www.pacons.online/:path*", "permanent": true }
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "pacons.online"
+        }
+      ],
+      "destination": "https://www.pacons.online/:path*",
+      "permanent": true
+    }
   ]
 }
