@@ -35,10 +35,15 @@ header a{grid-column:2;justify-self:center;border:2px solid #A8361C;font:400 1.9
 #mb[aria-expanded=true] i+i+i{transform:rotate(-60deg)}
 nav{position:fixed;inset:calc(68px + env(safe-area-inset-top,0px)) 0 0;background:var(--bg);z-index:8;padding:16px 24px;overflow:auto}
 nav a{display:block;padding:14px 0;font:700 1.7rem 'PT Serif',Georgia,serif;color:var(--txt);text-decoration:none;border-bottom:1px solid #D8D5CF}
-.mrow{display:flex;align-items:center;gap:10px;border-bottom:1px solid #D8D5CF}
-.mrow a{flex:1;border-bottom:0}
+.msearch{display:flex;flex-direction:column;align-items:flex-end}
 #lp2{width:36px;height:36px;min-width:36px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:#6B675F;padding:0}
 #lp2 svg{width:18px;height:18px}
+#mqs{width:100%;padding:2px 0 12px;animation:abreBusca .28s ease both;transform-origin:top right}
+@keyframes abreBusca{from{opacity:0;transform:translateY(-8px) scaleY(.96)}to{opacity:1;transform:none}}
+#mq{width:100%;font-size:1rem}
+#mres a{display:block;padding:10px 0;color:var(--des);font-weight:600;text-decoration:none}
+.mhint{font-size:.9rem;color:#6B675F;padding:10px 0 6px}
+.mchip{border:1px solid #D8D5CF;background:var(--sur);color:var(--txt);border-radius:999px;padding:5px 12px;margin:2px 6px 2px 0;font:inherit;font-size:.9rem;cursor:pointer}
 [hidden]{display:none!important}
 main,.p>div,footer{max-width:880px;margin:auto;padding:28px 20px}
 .hero img{width:100%;height:min(62vh,520px);object-fit:cover;object-position:50% 40%}
@@ -95,7 +100,7 @@ footer{border-top:3px solid #1D1B18}
 <body>
 <div id="in" onclick="this.remove()"><i></i></div>
 <header><a href="#inicio" style="grid-area:1/2" aria-label="Pacons — início">PACONS</a><button id="mb" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button></header>
-<nav id="menu" hidden><a href="#servicos">Serviços</a><a href="#obras">Obras</a><a href="#sobre">Sobre nós</a><div class="mrow"><a href="#orcamento">Pedir orçamento</a><button id="lp2" type="button" aria-label="Pesquisar no site" title="Pesquisar" onclick="location.hash='pesquisa';setTimeout(()=>document.getElementById('q').focus(),50)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button></div><a href="#contacto">Contacto</a><a href="#aparencia">Aparência</a></nav>
+<nav id="menu" hidden><div class="msearch"><button id="lp2" type="button" aria-label="Pesquisar no site" aria-expanded="false" aria-controls="mqs" title="Pesquisar no site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button><div id="mqs" hidden><input id="mq" type="search" placeholder="Pesquisar no site: serviço, obra, candidatura, contacto…" aria-label="Pesquisar no site"><div id="mres" aria-live="polite"></div></div></div><a href="#servicos">Serviços</a><a href="#obras">Obras</a><a href="#sobre">Sobre nós</a><a href="#orcamento">Pedir orçamento</a><a href="#contacto">Contacto</a><a href="#aparencia">Aparência</a></nav>
 
 <main>
 <div class="hero"><div class="w"><h1>Construímos sonhos e renovamos o seu espaço com qualidade e confiança.</h1><p>Construção de raiz, acabamento, remodelação e vedação de terreno.</p><a class="b" href="#orcamento">Pedir orçamento</a> <a class="b o" href="#obras">Ver obras</a></div></div>
@@ -138,7 +143,7 @@ footer{border-top:3px solid #1D1B18}
 
 <script>
 const $=i=>document.getElementById(i),R=document.documentElement,mb=$('mb'),menu=$('menu');
-function setMenu(o){menu.hidden=!o;document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
+function setMenu(o){menu.hidden=!o;document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');if(!o)setMq(false)}
 mb.onclick=()=>setMenu(menu.hidden);
 addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#mb')&&!e.target.closest('nav a,nav button,nav input,nav select,nav textarea'))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);if(document.querySelector('.p:not([hidden])'))location.hash='inicio'}});
@@ -159,6 +164,12 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 $('q').oninput=()=>{const q=norm($('q').value.trim()),r=$('res');r.textContent='';if(!q)return;
 ['servicos','obras','sobre','contacto','orcamento','aparencia'].forEach(id=>{const s=$(id),t=s.textContent+[...s.querySelectorAll('img')].map(i=>i.alt).join(' ');if(norm(t).includes(q)){const a=document.createElement('a');a.href='#'+id;a.className='l';a.style.cssText='display:block;padding:14px 0';a.textContent=s.querySelector('h2').textContent;r.append(a)}});
 if(!r.children.length)r.textContent='Sem resultados. Experimente outra palavra.'};
+function setMq(o){const w=$('mqs'),b=$('lp2');if(!w)return;w.hidden=!o;b.setAttribute('aria-expanded',o);if(o){msearch();setTimeout(()=>$('mq').focus(),60)}else{$('mq').value='';$('mres').textContent=''}}
+$('lp2').onclick=()=>setMq($('mqs').hidden);
+const TIT={servicos:'Serviços',obras:'Obras',sobre:'Sobre nós',contacto:'Contacto',orcamento:'Pedir orçamento',aparencia:'Aparência'};
+const KW={vaga:'contacto',vagas:'contacto',candidatura:'contacto',candidaturas:'contacto',emprego:'contacto',trabalho:'contacto',recrutamento:'contacto',telefone:'contacto',email:'contacto',whatsapp:'orcamento',preco:'orcamento',lingua:'aparencia',idioma:'aparencia'};
+function msearch(){const q=norm($('mq').value.trim()),r=$('mres');r.textContent='';if(!q){const h=document.createElement('div');h.className='mhint';h.textContent='Procurar em todo o site:';r.append(h);['serviço','obra','candidatura','contacto','orçamento'].forEach(w=>{const c=document.createElement('button');c.type='button';c.className='mchip';c.textContent=w;c.onclick=()=>{$('mq').value=w;msearch()};r.append(c)});return}const hits=new Set();['servicos','obras','sobre','contacto','orcamento','aparencia'].forEach(id=>{const s=$(id);if(!s)return;const tx=s.textContent+[...s.querySelectorAll('img')].map(i=>i.alt).join(' ');if(norm(tx).includes(q))hits.add(id)});Object.entries(KW).forEach(([k,id])=>{if(q.includes(k))hits.add(id)});[...hits].forEach(id=>{const a=document.createElement('a');a.href='#'+id;a.textContent=TIT[id]||id;r.append(a)});if(!hits.size){const h=document.createElement('div');h.className='mhint';h.textContent='Sem resultados. Experimente outra palavra.';r.append(h)}}
+$('mq').addEventListener('input',msearch);
 $('wa').addEventListener('click',e=>{const falta=['n','o'].find(i=>!$(i).value.trim());$('erro').textContent=falta?'Preencha o nome e os detalhes da obra.':'';if(falta){e.preventDefault();$(falta).focus()}});
 try{if(sessionStorage.getItem('in'))$('in').remove();sessionStorage.setItem('in',1)}catch(e){}
 if('IntersectionObserver'in window){R.classList.add('js');const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}));document.querySelectorAll('.an').forEach(e=>io.observe(e))}
