@@ -5,7 +5,7 @@ Site institucional da **Pacons Construção Civil**, publicado a partir deste re
 **Repositório:** https://github.com/pacons-online/Pacons.git
 
 **Site (produção):** https://www.pacons.online
-**Site (Vercel):** https://percons.vercel.app
+**Site (Vercel):** https://www.pacons.online (domínio principal; o alias antigo `percons.vercel.app` foi retirado e responde 404 — usar sempre www.pacons.online)
 
 ## Estrutura
 
@@ -53,7 +53,7 @@ Aplicada como melhoria do site existente, sem reconstruir o que funcionava:
 - **Lupa:** campo compacto que abre ao clicar, com foco, Enter para abrir o primeiro resultado, sugestões e pesquisa em todo o site (inclui sinónimos como candidatura/vaga → Contacto). Sem barra na página inicial/Hero/main.
 - **Rotas reais:** `/servicos`, `/obras`, `/sobre`, `/orcamento`, `/contacto`, `/partilhar`, `/aparencia` (URL direta, atualização e botão voltar funcionam; hashes antigos `#servicos` continuam a abrir). Página 404 útil em rota desconhecida. Rewrites em `vercel.json`.
 - **Aparência:** Claro, Escuro, Clássico e Personalizado (sem modo automático), guardados no navegador.
-- **10 idiomas** nas definições (Português–Angola predefinido, Inglês, Mandarim, Hindi, Espanhol, Francês, Árabe RTL, Bengali, Russo, Japonês), com pesquisa e nome na escrita própria; preferência guardada.
+- **10 idiomas completos** nas definições (Português–Angola predefinido, Inglês, Mandarim, Hindi, Espanhol, Francês, Árabe RTL, Bengali, Russo, Japonês), com pesquisa, lista alfabética pelo nome em português e nome na escrita própria; preferência guardada. Tradução integral testada (127 chaves/idioma): menus, Hero, todas as secções e painéis, formulários e opções, validações/erros, pesquisa e sugestões, partilha/QR, aparência, rodapé, títulos/descrições por rota e mensagem de WhatsApp — sem misturar idiomas. Árabe com `dir=rtl`, fontes Noto e `lang`/`og:locale` por idioma.
 - **Partilha e QR:** WhatsApp, Facebook, partilha nativa, copiar link e QR Code local para `https://www.pacons.online/` com descarregar PNG. Botão de WhatsApp flutuante visível.
 - **SEO:** título/descrição/canonical por rota, favicon, `sitemap.xml`, `robots.txt`, hreflang dos 10 idiomas.
 
