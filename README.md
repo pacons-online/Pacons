@@ -44,3 +44,17 @@ Desenvolvido segundo a *Base Primária de Desenvolvimento de Sites* (v2.7): fich
 ## Licença
 
 © Pacons Construção Civil. Todos os direitos reservados.
+
+## Base Primária aplicada (2026-12-26)
+
+Aplicada como melhoria do site existente, sem reconstruir o que funcionava:
+
+- **Cabeçalho:** lupa pequena à esquerda, logótipo PACONS ao centro geométrico, menu à direita (dois traços → asterisco; logótipo muda para a cor de destaque com o menu aberto).
+- **Lupa:** campo compacto que abre ao clicar, com foco, Enter para abrir o primeiro resultado, sugestões e pesquisa em todo o site (inclui sinónimos como candidatura/vaga → Contacto). Sem barra na página inicial/Hero/main.
+- **Rotas reais:** `/servicos`, `/obras`, `/sobre`, `/orcamento`, `/contacto`, `/partilhar`, `/aparencia` (URL direta, atualização e botão voltar funcionam; hashes antigos `#servicos` continuam a abrir). Página 404 útil em rota desconhecida. Rewrites em `vercel.json`.
+- **Aparência:** Claro, Escuro, Clássico e Personalizado (sem modo automático), guardados no navegador.
+- **10 idiomas** nas definições (Português–Angola predefinido, Inglês, Mandarim, Hindi, Espanhol, Francês, Árabe RTL, Bengali, Russo, Japonês), com pesquisa e nome na escrita própria; preferência guardada.
+- **Partilha e QR:** WhatsApp, Facebook, partilha nativa, copiar link e QR Code local para `https://www.pacons.online/` com descarregar PNG. Botão de WhatsApp flutuante visível.
+- **SEO:** título/descrição/canonical por rota, favicon, `sitemap.xml`, `robots.txt`, hreflang dos 10 idiomas.
+
+Painel de administração: última etapa, não iniciado (ver Base Primária, sec. 24).
