@@ -25,6 +25,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/candidaturas",
+      "destination": "/index.html"
+    },
+    {
       "source": "/partilhar",
       "destination": "/index.html"
     },
