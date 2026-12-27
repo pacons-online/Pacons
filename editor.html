@@ -3,27 +3,29 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Editar o site — Pacons</title>
 <style>
-:root{--bg:#f2f3f7;--a:#ffd9a8;--b:#c9dcff;--glass:rgba(255,255,255,.68);--line:rgba(255,255,255,.85);--txt:#15161a;--soft:rgba(120,125,140,.16)}
-:root.dark{--bg:#101114;--a:#4a2f12;--b:#172a52;--glass:rgba(40,42,50,.68);--line:rgba(255,255,255,.12);--txt:#f3f3f5;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--txt);background:radial-gradient(70% 45% at 0 0,var(--a),transparent),radial-gradient(60% 45% at 100% 20%,var(--b),transparent),var(--bg) fixed;min-height:100vh}
-main{max-width:960px;margin:auto;padding:16px 16px 96px}
-.glass,.card,summary,nav{background:var(--glass);backdrop-filter:blur(24px) saturate(1.6);border:1px solid var(--line);box-shadow:0 8px 30px rgba(20,30,60,.08)}
-header{display:flex;justify-content:space-between;gap:8px}a.pill{color:var(--txt);text-decoration:none;background:var(--glass);border-radius:999px;padding:10px 18px}
-h1{font-size:2rem;margin:20px 0 4px}h2{font-size:1.1rem;margin:24px 4px 12px}
-nav{position:sticky;top:8px;z-index:2;display:flex;gap:6px;overflow-x:auto;padding:6px;border-radius:999px;margin:12px 0}
-button{min-height:44px;padding:10px 20px;border:0;border-radius:999px;font:600 .95rem system-ui,sans-serif;background:var(--soft);color:var(--txt);cursor:pointer}
-button.primary,nav button[aria-current=true]{background:#ff6900;color:#111}button:disabled{opacity:.45;cursor:default}nav button{white-space:nowrap;background:none}
-:focus-visible{outline:3px solid #ff6900;outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
-.card{border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:10px}.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
-label{font-weight:600;font-size:.9rem}textarea,input[type=text]{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-weight:400;color:inherit;background:var(--soft);border:1px solid transparent;border-radius:16px;resize:vertical}
-input[type=file]{display:block;width:100%;margin-top:6px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-#msg{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;padding:12px 22px;border-radius:999px;background:#17181c;color:#fff;font-weight:600;width:max-content;max-width:92%;z-index:3}#msg:empty{display:none}
+:root{--bg:#F1F2F5;--sur:#fff;--soft:#E9EBF0;--txt:#17181C;--mut:#62656F}
+:root.dark{--bg:#000;--sur:#1C1C1F;--soft:#2A2A2F;--txt:#F4F4F6;--mut:#A7A9B2;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:16px 14px 110px}
+header{display:flex;justify-content:space-between;gap:8px}a.pill{padding:12px 20px;border-radius:999px;background:var(--sur);color:var(--txt);text-decoration:none;font-weight:600}
+h1{font-size:2.4rem;margin:36px 8px 4px}h1+div{margin:0 8px 20px;color:var(--mut)}h2{font-size:1.15rem;margin:8px 8px 14px}
+nav{position:sticky;top:8px;z-index:2;display:flex;gap:4px;overflow-x:auto;margin-bottom:16px;padding:6px;border-radius:999px;background:var(--sur);box-shadow:0 6px 24px rgba(0,0,0,.1)}
+button{min-height:46px;padding:10px 20px;border:0;border-radius:999px;background:var(--soft);color:var(--txt);font:600 .95rem system-ui,sans-serif;cursor:pointer}
+nav button{white-space:nowrap;background:none;text-align:start}
+button.primary,nav button[aria-current=true]{background:#F5C400;color:#17181C}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #FF7A1A;outline-offset:2px}
+@media(min-width:860px){main{display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:20px;align-content:start}main>header,main>h1,main>h1+div{grid-column:1/-1}nav{flex-direction:column;align-self:start;top:16px;border-radius:30px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:24px}
+.card{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:28px;background:var(--sur)}.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+label{font-weight:600;font-size:.9rem}textarea,input[type=text]{display:block;width:100%;margin-top:8px;padding:12px 16px;border:2px solid transparent;border-radius:18px;background:var(--soft);color:inherit;font:inherit;font-weight:400;resize:vertical}
+input[type=file]{display:block;width:100%;margin-top:8px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+#msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:92%;margin:0;padding:12px 22px;border-radius:999px;background:#17181C;color:#fff;font-weight:600;z-index:3}#msg:empty{display:none}
 </style>
 <main><header><a class="pill" href="/admin">← Painel</a><a class="pill" href="/" target="_blank">Ver o site ↗</a></header><h1>Editar o site</h1><div>Escolha uma secção, altere e guarde.</div><nav aria-label="Secções"></nav><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
 <script src="/cms.js"></script>
 <script>
-const NAMES={inicio:'Início',servicos:'Serviços',obras:'Obras',sobre:'Sobre nós',como:'Como pedir',perguntas:'Perguntas frequentes',contacto:'Contacto',candidaturas:'Candidaturas',orcamento:'Pedir orçamento',partilhar:'Partilhar','404':'Página não encontrada'};
+const NAMES={como:'Como pedir',perguntas:'Perguntas frequentes',inicio:'Início',servicos:'Serviços',obras:'Obras',sobre:'Sobre nós',como:'Como pedir',perguntas:'Perguntas frequentes',contacto:'Contacto',candidaturas:'Candidaturas',orcamento:'Pedir orçamento',partilhar:'Partilhar','404':'Página não encontrada'};
 let timer;const msg=(t)=>{const m=document.getElementById('msg');m.textContent=t;clearTimeout(timer);if(t&&!t.endsWith('…'))timer=setTimeout(()=>m.textContent='',5000)};
 try{if(JSON.parse(localStorage.getItem('pacons')||'{}').m==='escuro')document.documentElement.classList.add('dark')}catch(e){}
 const danger=(text,fn)=>{const b=el('button',{textContent:text,type:'button'});let armed;b.onclick=()=>{if(armed){clearTimeout(armed);armed=0;b.textContent=text;fn()}else{b.textContent='Confirmar?';armed=setTimeout(()=>{armed=0;b.textContent=text},3000)}};return b};
@@ -81,7 +83,10 @@ function photoCard(key,v,isNew){
   [['telefone','Telefone','+244928315304'],['whatsapp','WhatsApp (só números, com 244)','244928315304'],['email','Email','pacons@pacons.online']].forEach(([k,label,def])=>{f[k]=el('input',{type:'text',value:c[k]||def});box.append(el('label',{},label,f[k]))});
   box.append(el('div',{},'Altera os links de chamada, WhatsApp e email. O que aparece escrito muda-se em Textos.'),el('button',{textContent:'Guardar',className:'primary',onclick:()=>save('contactos',{telefone:f.telefone.value.trim(),whatsapp:f.whatsapp.value.replace(/\D/g,''),email:f.email.value.trim()})}));
   tab('Links de contacto',el('section',{},el('h2',{textContent:'Links de contacto'}),box));
-  tabs[0][0].click();
+  const ordem=['inicio','servicos','obras','sobre','orcamento','como','perguntas','contacto','Links de contacto','candidaturas','partilhar','404'].map(x=>NAMES[x]||x);
+  tabs.sort((a,b)=>ordem.indexOf(a[0].textContent)-ordem.indexOf(b[0].textContent)).forEach(([b])=>nav.append(b));
+  const abrir=()=>{const h=location.hash.slice(1),n=h==='links'?'Links de contacto':NAMES[h]||h;(tabs.find(([b])=>b.textContent===n)||tabs[0])[0].click()};
+  addEventListener('hashchange',abrir);abrir();
   msg('');
 })().catch(()=>msg('Não foi possível abrir o editor.'));
 </script>

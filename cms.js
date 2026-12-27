@@ -1,6 +1,6 @@
 // Conteúdo editável: o mesmo mapa serve o site e o editor.
 (function () {
-  const SKIP = 'script,style,noscript,svg,select,textarea,figcaption,#admin,#idioma,#aparencia,#pesquisa';
+  const SKIP = 'script,style,noscript,svg,select,textarea,figcaption,#admin,#idioma,#aparencia,#pesquisa,.mg-t,.tabbar,.ms-l';
   const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
   function scan(doc) {
     const texts = [], photos = [], seen = {};
