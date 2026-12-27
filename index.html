@@ -334,8 +334,8 @@ const adminLoginPanel=$('admin-login-panel'),adminDashboard=$('admin-dashboard')
 function adminShowLogin(message=''){if(adminLoginPanel)adminLoginPanel.hidden=false;if(adminDashboard)adminDashboard.hidden=true;if(adminAuthStatus)adminAuthStatus.textContent=message}
 async function adminShowDashboard(session){
  if(!adminClient||!session){adminShowLogin('Sessão não encontrada.');return}
- const {data:profile,error:profileError}=await adminClient.from('admin_profiles').select('user_id,email,display_name,is_active').eq('user_id',session.user.id).limit(1).maybeSingle();
- if(profileError||!profile||profile.is_active!==true){await adminClient.auth.signOut();adminShowLogin('Sem acesso');return}
+ const {data:profile,error:profileError}=await adminClient.from('admin_profiles').select('user_id,email,display_name').eq('user_id',session.user.id).limit(1).maybeSingle();
+ if(profileError||!profile){await adminClient.auth.signOut();adminShowLogin('Sem acesso');return}
  adminLoginPanel.hidden=true;adminDashboard.hidden=false;$('admin-welcome').textContent='Olá, '+(profile.display_name||profile.email);
  const projects=await adminClient.from('projects').select('id',{count:'exact',head:true});
  const messages=await adminClient.from('contact_messages').select('id',{count:'exact',head:true});
