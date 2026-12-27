@@ -205,9 +205,10 @@ details{padding:20px 0}details p{margin:14px 0 0}
 .p .g{gap:28px;margin-top:28px}
 .p .project-card{padding:24px}
 #menu a{padding:15px 0}
-.atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.atalhos a{display:block;padding:24px;border-radius:12px;background:var(--sur);color:var(--txt);border:1px solid rgba(128,128,128,.25);font-weight:600}
-main .fim .w{max-width:min(840px,calc(100% - 40px));margin:32px auto;padding:36px 28px;background:rgba(255,255,255,.05);border-radius:16px}
+main .sv{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:560px){main .sv{grid-template-columns:1fr}}
+main .project-grid>.project-tile:last-child:nth-child(odd){grid-column:1/-1}
+main .project-grid>.project-tile:last-child:nth-child(odd) img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 #obras .g img{cursor:zoom-in}
 :root[data-m=escuro]{--bg:#161513;--sur:#211F1B}
 </style>
@@ -220,10 +221,21 @@ main .fim .w{max-width:min(840px,calc(100% - 40px));margin:32px auto;padding:36p
 
 <main>
 <div class="hero"><div class="w"><h1 data-i18n="hero_h1">Construímos sonhos e renovamos o seu espaço com qualidade e confiança.</h1><p data-i18n="hero_p">Construção de raiz, acabamento, remodelação e vedação de terreno.</p><a class="b" href="/orcamento" data-route="orcamento" data-i18n="nav_orcamento">Pedir orçamento</a> <a class="b o" href="/obras" data-route="obras" data-i18n="cta_obras">Ver obras</a></div></div>
-<div class="s"><div class="w atalhos"><a href="/servicos" data-route="servicos" data-i18n="nav_servicos">Serviços</a><a href="/obras" data-route="obras" data-i18n="nav_obras">Obras</a><a href="/sobre" data-route="sobre" data-i18n="nav_sobre">Sobre nós</a><a href="/orcamento" data-route="orcamento">Orçamento</a><a href="/como" data-route="como">Como pedir</a><a href="/perguntas" data-route="perguntas" data-i18n="sec_faq">Perguntas frequentes</a><a href="/contacto" data-route="contacto" data-i18n="nav_contacto">Contacto</a><a href="/candidaturas" data-route="candidaturas">Candidaturas</a><a href="/partilhar" data-route="partilhar" data-i18n="nav_partilhar">Partilhar site</a></div></div>
+<div class="s"><div class="w"><h2 class="an" data-i18n="sec_fazemos">O que fazemos</h2><dl class="sv">
+<div><dt data-i18n="svc1_t">Construção desde a raiz</dt><dd data-i18n="svc1_d">Estrutura, betão e alvenaria.</dd></div><div><dt data-i18n="svc2_t">Acabamentos</dt><dd data-i18n="svc2_d">Pintura, tectos falsos e detalhes finais.</dd></div><div><dt data-i18n="svc3_t">Remodelação</dt><dd data-i18n="svc3_d">Renovação de casas e outros espaços.</dd></div><div><dt data-i18n="svc4_t">Vedação de terreno</dt><dd data-i18n="svc4_d">Delimitação e protecção do seu terreno.</dd></div></dl></div></div>
+<div class="s"><div class="w"><h2 class="an">Obras e projectos</h2>
+<article class="project-showcase">
+<div class="project-heading"><h3>Projecto Raiz</h3></div>
+<div class="project-grid" aria-label="Fotografias do Projecto Raiz"><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Cofragem de um pilar escorada com madeira"><img src="assets/obra-pilar.webp" data-i18n-attr="alt:alt_pilar" alt="Cofragem de um pilar escorada com madeira"></button><figcaption data-i18n="cap_pilar">Cofragem de pilar</figcaption></figure><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Paredes de tijolo em construção"><img src="assets/obra-alvenaria.webp" data-i18n-attr="alt:alt_alvenaria" alt="Paredes de tijolo em construção"></button><figcaption data-i18n="cap_alvenaria">Alvenaria</figcaption></figure><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Tecto falso em montagem"><img src="assets/obra-tecto-falso.webp" data-i18n-attr="alt:alt_tecto" alt="Tecto falso em montagem"></button><figcaption data-i18n="cap_tecto">Tecto falso</figcaption></figure><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Pintura decorativa numa parede azul"><img src="assets/obra-pintura.webp" data-i18n-attr="alt:alt_pintura" alt="Pintura decorativa numa parede azul"></button><figcaption data-i18n="cap_pintura">Pintura decorativa</figcaption></figure></div><p class="project-description">Construção de raiz em 11 de Novembro, Camama / Luanda. Fundação, alvenaria, canalização, electricidade, estuque, pintura, tecto falso e ladrilho.</p>
+</article>
+<article class="project-showcase">
+<div class="project-heading"><h3>Projecto Vedação</h3></div>
+<div class="project-grid" aria-label="Fotografias do Projecto Vedação"><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Abertura de valas e preparação do terreno em Camama."><img src="assets/obra-valas.webp" alt="Abertura de valas e preparação do terreno em Camama." loading="lazy"></button><figcaption>Abertura de valas e preparação do terreno em Camama.</figcaption></figure><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Execução de fundação armada com cofragem e aço."><img src="assets/obra-fundacao.webp" alt="Execução de fundação armada com cofragem e aço." loading="lazy"></button><figcaption>Execução de fundação armada com cofragem e aço.</figcaption></figure><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Revestimento de fachada e andaimes no Km 44."><img src="assets/obra-fachada.webp" alt="Revestimento de fachada e andaimes no Km 44." loading="lazy"></button><figcaption>Revestimento de fachada e andaimes no Km 44.</figcaption></figure></div><p class="project-description">Vedação e trabalhos exteriores associados no Km 44, província do Icolo e Bengo. Responsável: PACONS. Dono da obra: Angrolider.</p>
+</article>
+<a class="b" href="/obras" data-route="obras" data-i18n="ver_fotos">Ver todas as fotografias</a></div></div>
+<div class="s"><div class="w hub"><a href="/como" data-route="como"><strong>Como pedir orçamento</strong><span>3 passos simples</span></a><a href="/sobre" data-route="sobre"><strong>Sobre nós</strong><span>Quem somos, onde e quando</span></a><a href="/perguntas" data-route="perguntas"><strong>Perguntas frequentes</strong><span>Respostas rápidas</span></a></div></div>
 <div class="fim"><div class="w"><h2 class="an" data-i18n="cta_titulo">Tem uma obra em mente?</h2><p data-i18n="cta_texto">Diga-nos o que precisa e onde fica.</p><a class="b" href="/orcamento" data-route="orcamento" data-i18n="nav_orcamento">Pedir orçamento</a></div></div>
 </main>
-
 
 <section class="p" id="como" hidden><div><a class="v" href="/" data-route="inicio" aria-label="Voltar">←</a><h2 data-i18n="sec_como">Como pedir o seu orçamento</h2><ol><li data-i18n="passo1">Escolha o tipo de trabalho.</li><li data-i18n="passo2">Indique o local e os detalhes da obra.</li><li data-i18n="passo3">Envie a mensagem pelo WhatsApp.</li></ol><a class="b" href="/orcamento" data-route="orcamento" data-i18n="comecar">Começar o pedido</a></div></section>
 <section class="p" id="perguntas" hidden><div><a class="v" href="/" data-route="inicio" aria-label="Voltar">←</a><h2 data-i18n="sec_faq">Perguntas frequentes</h2>
