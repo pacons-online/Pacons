@@ -158,9 +158,6 @@ footer{border-top:3px solid #1D1B18}
 .candidaturas-intro{max-width:70ch;margin:0 0 24px}.cand-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 28px}.cand-progress span{border-top:4px solid #D8D5CF;padding-top:8px;font-size:.9rem;color:#6B675F}.cand-progress span.active{border-color:var(--cor);color:var(--txt);font-weight:700}.cand-step[hidden]{display:none!important}.cand-step h3{font:700 1.35rem 'PT Serif',Georgia,serif;margin:0 0 6px}.cand-step-note{color:#6B675F;margin-top:0}.cand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 24px}.cand-card{display:block;width:100%;text-align:left;background:var(--sur);color:var(--txt);border:1px solid #D8D5CF;border-top:4px solid #D8D5CF;padding:16px;cursor:pointer;font:inherit}.cand-card:hover,.cand-card:focus-visible,.cand-card.selected{border-top-color:var(--cor);outline-offset:3px}.cand-card strong{display:block;font:700 1.15rem 'PT Serif',Georgia,serif;margin-bottom:6px}.cand-card small{display:block;color:#6B675F;line-height:1.4}.cand-card.selected{box-shadow:0 0 0 2px var(--cor)}.cand-choice{padding:10px 14px;background:var(--sur);border-left:4px solid var(--cor);margin:0 0 18px}.cand-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}.cand-back{background:transparent;border:2px solid var(--txt)}.cand-form{max-width:700px}.cand-form .cand-file-note{font-size:.9rem;color:#6B675F;margin:4px 0 0}.cand-consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0}.cand-consent input{width:auto;margin-top:5px}.cand-disabled{opacity:.55;cursor:not-allowed}.cand-notice{border:1px solid #D8D5CF;background:var(--sur);padding:12px 14px;margin:18px 0;color:var(--txt)}
 @media(max-width:560px){.cand-progress span{font-size:.78rem}.cand-grid{grid-template-columns:1fr}.cand-actions .b{width:100%;text-align:center}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-
-</script>
 </head>
 <body>
 <div id="in" onclick="this.remove()"><i></i></div>
@@ -327,26 +324,20 @@ function closePhoto(){if(photoBox.hidden)return;photoBox.classList.add('is-closi
 $('photo-lightbox-close').addEventListener('click',closePhoto);photoBox.addEventListener('click',e=>{if(e.target===photoBox)closePhoto()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!photoBox.hidden)closePhoto()});
 
 // Private admin entry point. The publishable key is safe for the browser; RLS protects the data.
-const ADMIN_SUPABASE_URL='https://tilzorlyihwhqarmcvsm.supabase.co';
-const ADMIN_SUPABASE_ANON_KEY='sb_publishable_wjYWhnOM9Ww1pWtePt1RdA_lQt9iwmD';
-const adminClient=window.supabase?.createClient(ADMIN_SUPABASE_URL,ADMIN_SUPABASE_ANON_KEY);
 const adminLoginPanel=$('admin-login-panel'),adminDashboard=$('admin-dashboard'),adminAuthStatus=$('admin-auth-status'),adminDashboardStatus=$('admin-dashboard-status');
 function adminShowLogin(message=''){if(adminLoginPanel)adminLoginPanel.hidden=false;if(adminDashboard)adminDashboard.hidden=true;if(adminAuthStatus)adminAuthStatus.textContent=message}
-async function adminShowDashboard(session){
- if(!adminClient||!session){adminShowLogin('Sessão não encontrada.');return}
- const {data:profile,error:profileError}=await adminClient.from('admin_profiles').select('user_id,email,display_name').eq('user_id',session.user.id).limit(1).maybeSingle();
- if(profileError||!profile){await adminClient.auth.signOut();adminShowLogin('Sem acesso');return}
- adminLoginPanel.hidden=true;adminDashboard.hidden=false;$('admin-welcome').textContent='Olá, '+(profile.display_name||profile.email);
- const projects=await adminClient.from('projects').select('id',{count:'exact',head:true});
- const messages=await adminClient.from('contact_messages').select('id',{count:'exact',head:true});
- $('admin-project-count').textContent=projects.count??'0';$('admin-message-count').textContent=messages.count??'0';
- adminDashboardStatus.textContent=(projects.error||messages.error)?'Não foi possível carregar todos os dados.':'Base de dados ligada. O painel completo de gestão será acrescentado nesta área.';
+async function adminLoad(){
+ try{const r=await fetch('/api/me');if(!r.ok){adminShowLogin();return false}const d=await r.json();
+ adminLoginPanel.hidden=true;adminDashboard.hidden=false;$('admin-welcome').textContent='Olá, '+(d.display_name||d.email);
+ $('admin-project-count').textContent=d.projects;$('admin-message-count').textContent=d.messages;adminDashboardStatus.textContent='Base de dados ligada.';return true}
+ catch(e){adminShowLogin('Serviço indisponível.');return false}
 }
-if(adminClient){
- $('admin-login-form')?.addEventListener('submit',async e=>{e.preventDefault();const email=$('admin-email').value.trim().toLowerCase();const password=$('admin-password').value;adminAuthStatus.textContent='A validar…';const {data,error}=await adminClient.auth.signInWithPassword({email,password});if(error){adminAuthStatus.textContent='Email ou password inválidos.';return}await adminShowDashboard(data.session)});
- $('admin-logout')?.addEventListener('click',async()=>{await adminClient.auth.signOut();adminShowLogin('Sessão terminada.')});
- adminClient.auth.getSession().then(({data})=>{if(data.session)adminShowDashboard(data.session)});
-} else adminShowLogin('Serviço de autenticação indisponível.');
+$('admin-login-form')?.addEventListener('submit',async e=>{e.preventDefault();adminAuthStatus.textContent='A validar…';
+ try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('admin-email').value,password:$('admin-password').value})});
+ if(!r.ok){adminAuthStatus.textContent=r.status===401?'Email ou password inválidos, ou conta bloqueada por 15 minutos.':'Serviço indisponível.';return}
+ $('admin-password').value='';adminAuthStatus.textContent='';await adminLoad()}catch(e){adminAuthStatus.textContent='Serviço indisponível.'}});
+$('admin-logout')?.addEventListener('click',async()=>{await fetch('/api/logout',{method:'POST'});adminShowLogin('Sessão terminada.')});
+adminLoad();
 (function(){const areas=[{name:'Direcção de obra e engenharia',desc:'Planeamento, coordenação, acompanhamento, fiscalização e medição de obras.',jobs:['Engenheiro civil','Director de obra','Encarregado','Fiscal','Medidor-orçamentista']},{name:'Projecto e topografia',desc:'Desenvolvimento de projectos, desenho técnico, levantamentos e apoio topográfico.',jobs:['Arquitecto','Desenhador','Topógrafo','Ajudante de topografia']},{name:'Estrutura e alvenaria',desc:'Execução de estruturas, cofragem, armaduras, alvenaria e operações de betão.',jobs:['Pedreiro','Carpinteiro de cofragem','Armador de ferro','Operador de betoneira']},{name:'Acabamentos',desc:'Pintura, ladrilhagem, estuque, tectos falsos, carpintaria e vidraria.',jobs:['Pintor','Ladrilhador','Estucador','Montador de tectos falsos','Carpinteiro','Vidraceiro']},{name:'Instalações',desc:'Execução e manutenção de instalações eléctricas, canalização e climatização.',jobs:['Electricista','Canalizador','Técnico de climatização']},{name:'Serralharia e coberturas',desc:'Trabalhos de serralharia, soldadura, coberturas e impermeabilização.',jobs:['Serralheiro','Soldador','Montador de coberturas','Impermeabilizador']},{name:'Máquinas e transporte',desc:'Operação, condução, manutenção e apoio a máquinas, gruas e transporte.',jobs:['Operador de máquinas','Operador de grua','Motorista','Mecânico']},{name:'Segurança, armazém e administração',desc:'Segurança no trabalho, gestão de armazém, compras, administração e vigilância.',jobs:['Técnico de higiene e segurança','Fiel de armazém','Compras','Administrativo','Guarda']},{name:'Apoio geral',desc:'Funções de apoio à obra, serventes, ajudantes e aprendizagem profissional.',jobs:['Ajudante','Servente','Aprendiz']}];let area=null,job=null;const $=id=>document.getElementById(id),steps=[...document.querySelectorAll('[data-cand-step]')],progress=[...document.querySelectorAll('[data-cand-progress]')];function show(n){steps.forEach(x=>x.hidden=+x.dataset.candStep!==n);progress.forEach(x=>x.classList.toggle('active',+x.dataset.candProgress<=n));}function renderAreas(){const box=$('cand-areas');if(!box)return;box.textContent='';areas.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='cand-card'+(area===i?' selected':'');b.innerHTML='<strong>'+a.name+'</strong><small>'+a.desc+'</small>';b.onclick=()=>{area=i;job=null;renderAreas();renderJobs();show(2)};box.append(b)})}function renderJobs(){const box=$('cand-functions');if(!box||area===null)return;box.textContent='';$('cand-area-choice').textContent='Área seleccionada: '+areas[area].name;areas[area].jobs.forEach((j,i)=>{const b=document.createElement('button');b.type='button';b.className='cand-card'+(job===i?' selected':'');b.innerHTML='<strong>'+j+'</strong>';b.onclick=()=>{job=i;renderJobs();$('cand-function-choice').textContent='Função seleccionada: '+j;show(3)};box.append(b)})}function start(){show(1);$('candidaturas')?.querySelector('h2')?.scrollIntoView({block:'start'})}$('cand-start')?.addEventListener('click',start);document.querySelectorAll('[data-cand-back]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.candBack)));renderAreas();})();
 </script>
 </body>
