@@ -340,7 +340,7 @@ async function adminShowDashboard(session){
  adminDashboardStatus.textContent=(projects.error||messages.error)?'Não foi possível carregar todos os dados.':'Base de dados ligada. O painel completo de gestão será acrescentado nesta área.';
 }
 if(adminClient){
- $('admin-login-form')?.addEventListener('submit',async e=>{e.preventDefault();const email=$('admin-email').value.trim().toLowerCase();if(email!==ADMIN_EMAIL){adminAuthStatus.textContent='Use o email privado autorizado.';return}adminAuthStatus.textContent='A enviar o link…';const {error}=await adminClient.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin+'/admin'}});adminAuthStatus.textContent=error?'Não foi possível enviar o link.':'Verifique o email e abra o link recebido para entrar.'});
+ $('admin-login-form')?.addEventListener('submit',async e=>{e.preventDefault();const email=$('admin-email').value.trim().toLowerCase();if(email!==ADMIN_EMAIL){adminAuthStatus.textContent='Use o email privado autorizado.';return}adminAuthStatus.textContent='A enviar o link…';const {error}=await adminClient.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin+'/admin'}});adminAuthStatus.textContent=error?.status===429?'O limite temporário de emails do Supabase foi atingido. Aguarde antes de pedir outro link.':error?'Não foi possível enviar o link.':'Verifique o email e abra o link recebido para entrar.'});
  $('admin-logout')?.addEventListener('click',async()=>{await adminClient.auth.signOut();adminShowLogin('Sessão terminada.')});
  adminClient.auth.getSession().then(({data})=>{if(data.session)adminShowDashboard(data.session)});
 } else adminShowLogin('Serviço de autenticação indisponível.');
