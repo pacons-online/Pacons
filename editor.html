@@ -23,7 +23,7 @@ input[type=file]{display:block;width:100%;margin-top:6px}.row{display:flex;flex-
 <main><header><a class="pill" href="/admin">← Painel</a><a class="pill" href="/" target="_blank">Ver o site ↗</a></header><h1>Editar o site</h1><div>Escolha uma secção, altere e guarde.</div><nav aria-label="Secções"></nav><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
 <script src="/cms.js"></script>
 <script>
-const NAMES={inicio:'Início e rodapé',servicos:'Serviços',obras:'Obras',sobre:'Sobre nós',contacto:'Contacto',candidaturas:'Candidaturas',orcamento:'Pedir orçamento',partilhar:'Partilhar','404':'Página não encontrada'};
+const NAMES={inicio:'Início e rodapé',servicos:'Serviços',obras:'Obras',sobre:'Sobre nós',como:'Como pedir',perguntas:'Perguntas frequentes',contacto:'Contacto',candidaturas:'Candidaturas',orcamento:'Pedir orçamento',partilhar:'Partilhar','404':'Página não encontrada'};
 let timer;const msg=(t)=>{const m=document.getElementById('msg');m.textContent=t;clearTimeout(timer);if(t&&!t.endsWith('…'))timer=setTimeout(()=>m.textContent='',5000)};
 try{if(JSON.parse(localStorage.getItem('pacons')||'{}').m==='escuro')document.documentElement.classList.add('dark')}catch(e){}
 const danger=(text,fn)=>{const b=el('button',{textContent:text,type:'button'});let armed;b.onclick=()=>{if(armed){clearTimeout(armed);armed=0;b.textContent=text;fn()}else{b.textContent='Confirmar?';armed=setTimeout(()=>{armed=0;b.textContent=text},3000)}};return b};

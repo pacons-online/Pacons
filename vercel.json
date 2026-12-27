@@ -43,6 +43,14 @@
     {
       "source": "/pesquisa",
       "destination": "/index.html"
+    },
+    {
+      "source": "/como",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/perguntas",
+      "destination": "/index.html"
     }
   ],
   "redirects": [
