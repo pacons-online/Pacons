@@ -3,19 +3,30 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Editar o site — Pacons</title>
 <style>
-body{font:16px system-ui,sans-serif;max-width:760px;margin:auto;padding:16px;color:#1d1b18;background:#fff}
-h1{font-size:1.4rem}summary{font-weight:700;font-size:1.1rem;padding:12px 0;cursor:pointer}
-.card{border:1px solid #ccc;border-radius:8px;padding:12px;margin:10px 0}img{max-width:220px;display:block;margin-bottom:8px}
-textarea,input[type=text]{width:100%;box-sizing:border-box;padding:8px;font:inherit;margin:4px 0 8px}
-button{padding:8px 14px;border:0;border-radius:4px;background:#f5c400;font-weight:700;cursor:pointer;margin:4px 8px 4px 0}
-#msg{position:sticky;top:0;background:#fff;padding:8px 0;font-weight:700}
+:root{--bg:#f2f3f7;--a:#ffd9a8;--b:#c9dcff;--glass:rgba(255,255,255,.68);--line:rgba(255,255,255,.85);--txt:#15161a;--soft:rgba(120,125,140,.16)}
+:root.dark{--bg:#101114;--a:#4a2f12;--b:#172a52;--glass:rgba(40,42,50,.68);--line:rgba(255,255,255,.12);--txt:#f3f3f5;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--txt);background:radial-gradient(70% 45% at 0 0,var(--a),transparent),radial-gradient(60% 45% at 100% 20%,var(--b),transparent),var(--bg) fixed;min-height:100vh}
+main{max-width:960px;margin:auto;padding:16px 16px 96px}
+.glass,.card,summary,nav{background:var(--glass);backdrop-filter:blur(24px) saturate(1.6);border:1px solid var(--line);box-shadow:0 8px 30px rgba(20,30,60,.08)}
+header{display:flex;justify-content:space-between;gap:8px}a.pill{color:var(--txt);text-decoration:none;background:var(--glass);border-radius:999px;padding:10px 18px}
+h1{font-size:2rem;margin:20px 0 4px}h2{font-size:1.1rem;margin:24px 4px 12px}
+nav{position:sticky;top:8px;z-index:2;display:flex;gap:6px;overflow-x:auto;padding:6px;border-radius:999px;margin:12px 0}
+button{min-height:44px;padding:10px 20px;border:0;border-radius:999px;font:600 .95rem system-ui,sans-serif;background:var(--soft);color:var(--txt);cursor:pointer}
+button.primary,nav button[aria-current=true]{background:#ff6900;color:#111}button:disabled{opacity:.45;cursor:default}nav button{white-space:nowrap;background:none}
+:focus-visible{outline:3px solid #ff6900;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:10px}.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+label{font-weight:600;font-size:.9rem}textarea,input[type=text]{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-weight:400;color:inherit;background:var(--soft);border:1px solid transparent;border-radius:16px;resize:vertical}
+input[type=file]{display:block;width:100%;margin-top:6px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+#msg{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;padding:12px 22px;border-radius:999px;background:#17181c;color:#fff;font-weight:600;width:max-content;max-width:92%;z-index:3}#msg:empty{display:none}
 </style>
-<a href="/admin">← Painel</a> · <a href="/" target="_blank">Ver o site</a>
-<h1>Editar o site</h1><p id="msg" role="status">A carregar…</p><div id="app"></div>
+<main><header><a class="pill" href="/admin">← Painel</a><a class="pill" href="/" target="_blank">Ver o site ↗</a></header><h1>Editar o site</h1><div>Escolha uma secção, altere e guarde.</div><nav aria-label="Secções"></nav><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
 <script src="/cms.js"></script>
 <script>
 const NAMES={inicio:'Início e rodapé',servicos:'Serviços',obras:'Obras',sobre:'Sobre nós',contacto:'Contacto',candidaturas:'Candidaturas',orcamento:'Pedir orçamento',partilhar:'Partilhar','404':'Página não encontrada'};
-const msg=(t)=>document.getElementById('msg').textContent=t;
+let timer;const msg=(t)=>{const m=document.getElementById('msg');m.textContent=t;clearTimeout(timer);if(t&&!t.endsWith('…'))timer=setTimeout(()=>m.textContent='',5000)};
+try{if(JSON.parse(localStorage.getItem('pacons')||'{}').m==='escuro')document.documentElement.classList.add('dark')}catch(e){}
+const danger=(text,fn)=>{const b=el('button',{textContent:text,type:'button'});let armed;b.onclick=()=>{if(armed){clearTimeout(armed);armed=0;b.textContent=text;fn()}else{b.textContent='Confirmar?';armed=setTimeout(()=>{armed=0;b.textContent=text},3000)}};return b};
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw r.status;return r.json()}
 async function save(key,value){try{msg('A guardar…');await post('/api/content',{key,value});msg('Guardado.');return true}catch(s){msg(s===401?'Sessão terminada. Volte a entrar no painel.':'Não foi possível guardar.');return false}}
@@ -30,12 +41,12 @@ function photoCard(key,v,isNew){
   const img=el('img',{src:v.src,alt:''}),cap=el('input',{type:'text',value:v.caption}),file=el('input',{type:'file',accept:'image/*'});
   const hide=el('input',{type:'checkbox',checked:!!v.hidden}),card=el('div',{className:'card'});
   file.onchange=async()=>{if(!file.files[0])return;try{v.src=img.src=await upload(file.files[0]);msg('Fotografia enviada. Carregue em Guardar.')}catch(e){msg('Não foi possível enviar a fotografia.')}};
-  const ok=el('button',{textContent:'Guardar',onclick:()=>{v.caption=cap.value.trim();if(!isNew)v.hidden=hide.checked;save(key,v)}});
-  card.append(img,el('label',{},'Trocar fotografia: ',file),el('label',{},el('br'),'Legenda',cap));
-  if(!isNew)card.append(el('label',{},hide,' Esconder do site'),el('br'));
-  card.append(ok);
-  if(isNew)card.append(el('button',{textContent:'Apagar',onclick:async()=>{if(await save(key,null))card.remove()}}));
-  else card.append(el('button',{textContent:'Repor original',onclick:async()=>{if(await save(key,null))location.reload()}}));
+  const ok=el('button',{textContent:'Guardar',className:'primary',onclick:async()=>{ok.disabled=true;v.caption=cap.value.trim();if(!isNew)v.hidden=hide.checked;await save(key,v);ok.disabled=false}});
+  img.alt=v.caption;
+  card.append(img,el('label',{},'Legenda',cap),el('label',{},'Trocar fotografia',file));
+  if(!isNew)card.append(el('label',{},hide,' Esconder do site'));
+  const other=isNew?danger('Apagar',async()=>{if(await save(key,null))card.remove()}):danger('Repor original',async()=>{if(await save(key,null))location.reload()});
+  card.append(el('div',{className:'row'},ok,other));
   return card;
 }
 (async()=>{
@@ -43,27 +54,34 @@ function photoCard(key,v,isNew){
   const [page,res]=await Promise.all([fetch('/index.html'),fetch('/api/content')]);
   if(!res.ok){msg('Não foi possível carregar o conteúdo.');return}
   const data=await res.json(),map=CMS.scan(new DOMParser().parseFromString(await page.text(),'text/html')),app=document.getElementById('app');
-  const c=data.contactos||{},f={};
-  const box=el('details',{},el('summary',{textContent:'Contactos (links de chamada, WhatsApp e email)'}));
-  [['telefone','Telefone','+244928315304'],['whatsapp','WhatsApp (só números, com 244)','244928315304'],['email','Email','pacons@pacons.online']].forEach(([k,label,def])=>{f[k]=el('input',{type:'text',value:c[k]||def});box.append(el('label',{},label,f[k]))});
-  box.append(el('p',{textContent:'O número e o email escritos no ecrã mudam-se nos textos de cada secção.'}),el('button',{textContent:'Guardar',onclick:()=>save('contactos',{telefone:f.telefone.value.trim(),whatsapp:f.whatsapp.value.replace(/\D/g,''),email:f.email.value.trim()})}));
-  app.append(box);
+  const nav=document.querySelector('nav'),tabs=[];
+  const tab=(name,panel)=>{const b=el('button',{textContent:name,type:'button',onclick:()=>tabs.forEach(([x,p])=>{p.hidden=x!==b;x.setAttribute('aria-current',x===b)})});tabs.push([b,panel]);nav.append(b);app.append(panel)};
   const sections=[...new Set([...map.photos,...map.texts].map(x=>x.section))];
   sections.forEach(id=>{
-    const d=el('details',{},el('summary',{textContent:NAMES[id]||id}));
-    map.photos.filter(p=>p.section===id).forEach(p=>d.append(photoCard(p.key,{src:p.src,caption:p.caption,...data[p.key]},false)));
-    if(id==='obras'){
-      const news=el('div'),add=el('input',{type:'file',accept:'image/*'});
-      Object.keys(data).filter(k=>k.startsWith('new:')).sort().forEach(k=>news.append(photoCard(k,data[k],true)));
-      add.onchange=async()=>{if(!add.files[0])return;try{const v={src:await upload(add.files[0]),caption:'Nova obra'},k='new:'+Date.now();if(await save(k,v))news.append(photoCard(k,v,true));add.value=''}catch(e){msg('Não foi possível enviar a fotografia.')}};
-      d.append(news,el('div',{className:'card'},el('label',{},'Adicionar fotografia às obras: ',add)));
+    const d=el('section'),photos=map.photos.filter(p=>p.section===id),texts=map.texts.filter(t=>t.section===id);
+    if(photos.length){
+      const grid=el('div',{className:'grid'},...photos.map(p=>photoCard(p.key,{src:p.src,caption:p.caption,...data[p.key]},false)));
+      d.append(el('h2',{textContent:'Fotografias'}),grid);
+      if(id==='obras'){
+        Object.keys(data).filter(k=>k.startsWith('new:')).sort().forEach(k=>grid.prepend(photoCard(k,data[k],true)));
+        const add=el('input',{type:'file',accept:'image/*'});
+        add.onchange=async()=>{if(!add.files[0])return;try{const v={src:await upload(add.files[0]),caption:'Nova obra'},k='new:'+Date.now();if(await save(k,v))grid.prepend(photoCard(k,v,true));add.value=''}catch(e){msg('Não foi possível enviar a fotografia.')}};
+        grid.before(el('div',{className:'card'},el('label',{},'Adicionar fotografia às obras',add)));
+      }
     }
-    map.texts.filter(t=>t.section===id).forEach(t=>{
-      const a=el('textarea',{value:data[t.key]??t.text,rows:t.text.length>80?4:1});
-      d.append(el('div',{className:'card'},a,el('button',{textContent:'Guardar',onclick:()=>save(t.key,a.value)}),el('button',{textContent:'Repor original',onclick:async()=>{if(await save(t.key,null))a.value=t.text}})));
-    });
-    app.append(d);
+    d.append(el('h2',{textContent:'Textos'}),el('div',{className:'grid'},...texts.map((t,n)=>{
+      const a=el('textarea',{value:data[t.key]??t.text,rows:t.text.length>80?5:2});
+      const ok=el('button',{textContent:'Guardar',className:'primary',disabled:true,onclick:async()=>{ok.disabled=true;if(!await save(t.key,a.value))ok.disabled=false}});
+      a.oninput=()=>ok.disabled=false;
+      return el('div',{className:'card'},el('label',{},'Texto '+(n+1),a),el('div',{className:'row'},ok,danger('Repor original',async()=>{if(await save(t.key,null)){a.value=t.text;ok.disabled=true}})));
+    })));
+    tab(NAMES[id]||id,d);
   });
-  msg('Escolha uma secção.');
+  const c=data.contactos||{},f={},box=el('div',{className:'card'});
+  [['telefone','Telefone','+244928315304'],['whatsapp','WhatsApp (só números, com 244)','244928315304'],['email','Email','pacons@pacons.online']].forEach(([k,label,def])=>{f[k]=el('input',{type:'text',value:c[k]||def});box.append(el('label',{},label,f[k]))});
+  box.append(el('div',{},'Altera os links de chamada, WhatsApp e email. O que aparece escrito muda-se em Textos.'),el('button',{textContent:'Guardar',className:'primary',onclick:()=>save('contactos',{telefone:f.telefone.value.trim(),whatsapp:f.whatsapp.value.replace(/\D/g,''),email:f.email.value.trim()})}));
+  tab('Links de contacto',el('section',{},el('h2',{textContent:'Links de contacto'}),box));
+  tabs[0][0].click();
+  msg('');
 })().catch(()=>msg('Não foi possível abrir o editor.'));
 </script>
