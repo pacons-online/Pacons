@@ -196,3 +196,15 @@ input,select,textarea{max-width:100%}
 @media(min-width:641px) and (max-width:900px){.hub{grid-template-columns:1fr}.p .g,.project-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1280px){main,footer{max-width:1140px}}
 @media(max-height:500px) and (orientation:landscape){.hero{min-height:420px}:root{--h:60px}}
+
+/* 16. Computador: aproveitar a largura */
+@media(min-width:1024px){
+ header{padding:0 max(28px,calc(50% - 792px))}
+ main,footer{max-width:1640px;padding-left:28px;padding-right:28px}
+ .sv{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .project-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+ .project-grid>.project-tile:last-child:nth-child(odd){grid-column:auto}
+ .project-grid>.project-tile:last-child:nth-child(odd) img{aspect-ratio:4/3}
+ #servicos>div,#obras>div,#sobre>div,#contacto>div,#candidaturas>div{max-width:1640px;padding-left:28px;padding-right:28px}
+ .p .g{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+}
