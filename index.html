@@ -153,7 +153,9 @@ footer{border-top:3px solid #1D1B18}
 
 .project-showcase{margin:0 0 34px}.project-showcase:last-of-type{margin-bottom:20px}.project-heading{border-top:3px solid #1D1B18;padding:12px 0 14px}.project-heading h3{margin:0 0 6px;font:700 1.45rem 'PT Serif',Georgia,serif}.project-heading p{margin:0;max-width:70ch}.project-description{margin:14px 0 0;padding:12px 14px;background:var(--sur);border-left:3px solid var(--cor)}.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.project-tile{background:var(--sur);border:1px solid #D8D5CF;overflow:hidden}.project-tile figcaption{padding:9px 10px 11px;font-size:.94rem;line-height:1.35}.photo-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.photo-open img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.photo-lightbox{position:fixed;inset:0;z-index:30;background:rgba(20,18,15,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:64px 18px 28px;opacity:1;animation:photoFadeIn .24s ease both}.photo-lightbox[hidden]{display:none}.photo-lightbox.is-closing{animation:photoFadeOut .18s ease both}.photo-lightbox img{max-width:min(100%,1100px);max-height:calc(100vh - 104px);width:auto;height:auto;object-fit:contain;border-radius:4px;box-shadow:0 18px 60px rgba(0,0,0,.42);animation:photoZoomIn .3s cubic-bezier(.2,.8,.2,1) both}.photo-lightbox.is-closing img{animation:photoZoomOut .18s ease both}.photo-lightbox-close{position:absolute;top:16px;right:18px;width:42px;height:42px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(255,255,255,.94);color:#1D1B18;font-size:1.8rem;line-height:1;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.18);transition:transform .2s ease,background .2s ease}.photo-lightbox-close:hover{transform:scale(1.06);background:#FFFFFF}@keyframes photoFadeIn{from{opacity:0}to{opacity:1}}@keyframes photoFadeOut{from{opacity:1}to{opacity:0}}@keyframes photoZoomIn{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}@keyframes photoZoomOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.96) translateY(6px)}}@media(max-width:520px){.project-grid{gap:10px}.project-tile figcaption{font-size:.84rem;padding:8px}.project-heading h3{font-size:1.28rem}}
 #contacto p a:not(.b){color:var(--txt);font-weight:600;text-decoration:underline;text-decoration-color:#A8361C;text-underline-offset:3px}
+.admin-shell{max-width:880px;margin:auto;padding:28px 20px}.admin-shell form{max-width:440px}.admin-shell h2{margin-top:6px}.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:3px solid #1D1B18;padding:16px 0}.admin-toolbar .b{margin:0;background:#1D1B18;color:#FFFFFF;padding:9px 14px}.admin-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}.admin-summary article{background:var(--sur);border:1px solid #D8D5CF;padding:18px;display:flex;flex-direction:column;gap:6px}.admin-summary strong{font:700 2rem 'PT Serif',Georgia,serif;color:var(--des)}#admin-auth-status,#admin-dashboard-status{min-height:24px;color:var(--des);font-weight:600}@media(max-width:520px){.admin-shell{padding:24px 20px}.admin-summary{gap:10px}.admin-summary article{padding:14px}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div id="in" onclick="this.remove()"><i></i></div>
@@ -182,6 +184,8 @@ footer{border-top:3px solid #1D1B18}
 <details><summary data-i18n="faq3_q">Como falo com a Pacons?</summary><p data-i18n="faq3_a">Por chamada ou WhatsApp, através do +244 928 315 304.</p></details></div></div>
 <div class="fim"><div class="w"><h2 class="an" data-i18n="cta_titulo">Tem uma obra em mente?</h2><p data-i18n="cta_texto">Diga-nos o que precisa e onde fica.</p><a class="b" href="/orcamento" data-route="orcamento" data-i18n="nav_orcamento">Pedir orçamento</a></div></div>
 </main>
+
+<section class="p" id="admin" hidden><div class="admin-shell"><a class="v" href="/" data-route="inicio" aria-label="Voltar">←</a><h2>Painel do administrador</h2><div id="admin-login-panel"><p>Área reservada. Entre com a conta privada de administrador.</p><form id="admin-login-form"><label for="admin-email">Email administrativo</label><input id="admin-email" type="email" autocomplete="username" required><label for="admin-password">Palavra-passe</label><input id="admin-password" type="password" autocomplete="current-password" required><button class="b" type="submit">Entrar</button><p id="admin-auth-status" aria-live="polite"></p></form></div><div id="admin-dashboard" hidden><div class="admin-toolbar"><strong id="admin-welcome">Sessão iniciada</strong><button class="b" id="admin-logout" type="button">Sair</button></div><div class="admin-summary"><article><strong id="admin-project-count">—</strong><span>Projectos</span></article><article><strong id="admin-message-count">—</strong><span>Mensagens</span></article></div><p id="admin-dashboard-status" aria-live="polite">A carregar dados...</p></div></div></section>
 
 <footer><span data-i18n="marca">Pacons Construção Civil</span><br><a class="l" href="tel:+244928315304">+244 928 315 304</a><br><a class="l" href="mailto:pacons@pacons.online">pacons@pacons.online</a><br><span data-i18n="alvara">Alvará n.º 13876/CCOP/IRCCOP/2021</span></footer>
 
@@ -239,7 +243,7 @@ function setMenu(o){menu.hidden=!o;document.body.classList.toggle('menu-open',o)
 mb.onclick=()=>setMenu(menu.hidden);
 addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#mb')&&!e.target.closest('#lp2')&&!e.target.closest('nav a,nav button,nav input,nav select,nav textarea'))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const _b=$('ctab');if(_b&&!_b.hidden){ctaClose();return}setMenu(false);if(document.querySelector('.p:not([hidden])'))goRoute('')}});
-const ROUTES=['servicos','obras','sobre','contacto','orcamento','idioma','partilhar','pesquisa'];
+const ROUTES=['servicos','obras','sobre','contacto','orcamento','idioma','partilhar','pesquisa','admin'];
 function curRoute(){let p=location.pathname.replace(/^\/+|\/+$/g,'');const h=location.hash.slice(1);if(h&&ROUTES.includes(h))p=h;else if(!p&&h)p=h;if(p==='inicio'||p==='index.html'||p==='index')p='';return p}
 let _trT=null,_trPending=null,_trSeq=0;function trShow(){const el=$('tr');if(!el)return false;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return false;const e=$('trerr');if(e)e.hidden=true;el.hidden=false;const i=el.querySelector('i');if(i){i.style.animation='none';void i.offsetWidth;i.style.animation=''}return true}
 function trHide(){_trSeq++;const el=$('tr');if(el)el.hidden=true;if(_trT){clearTimeout(_trT);_trT=null}}
@@ -315,6 +319,28 @@ const photoBox=$('photo-lightbox'),photoImg=$('photo-lightbox-img');
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.photo-open');if(!b)return;const im=b.querySelector('img');if(!im)return;photoBox.classList.remove('is-closing');photoImg.src=im.src;photoImg.alt=im.alt||'';photoBox.hidden=false;document.body.style.overflow='hidden'});
 function closePhoto(){if(photoBox.hidden)return;photoBox.classList.add('is-closing');setTimeout(()=>{photoBox.hidden=true;photoBox.classList.remove('is-closing');photoImg.removeAttribute('src');if(!document.querySelector('.p:not([hidden])'))document.body.style.overflow=''},180)}
 $('photo-lightbox-close').addEventListener('click',closePhoto);photoBox.addEventListener('click',e=>{if(e.target===photoBox)closePhoto()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!photoBox.hidden)closePhoto()});
+
+// Private admin entry point. The publishable key is safe for the browser; RLS protects the data.
+const ADMIN_SUPABASE_URL='https://tilzorlyihwhqarmcvsm.supabase.co';
+const ADMIN_SUPABASE_ANON_KEY='sb_publishable_wjYWhnOM9Ww1pWtePt1RdA_lQt9iwmD';
+const adminClient=window.supabase?.createClient(ADMIN_SUPABASE_URL,ADMIN_SUPABASE_ANON_KEY);
+const adminLoginPanel=$('admin-login-panel'),adminDashboard=$('admin-dashboard'),adminAuthStatus=$('admin-auth-status'),adminDashboardStatus=$('admin-dashboard-status');
+function adminShowLogin(message=''){if(adminLoginPanel)adminLoginPanel.hidden=false;if(adminDashboard)adminDashboard.hidden=true;if(adminAuthStatus)adminAuthStatus.textContent=message}
+async function adminShowDashboard(session){
+ if(!adminClient||!session){adminShowLogin('Sessão não encontrada.');return}
+ const {data:profile,error:profileError}=await adminClient.from('admin_profiles').select('user_id,email,display_name').eq('user_id',session.user.id).limit(1).maybeSingle();
+ if(profileError||!profile){await adminClient.auth.signOut();adminShowLogin('Esta conta não tem acesso de administrador.');return}
+ adminLoginPanel.hidden=true;adminDashboard.hidden=false;$('admin-welcome').textContent='Olá, '+(profile.display_name||profile.email);
+ const projects=await adminClient.from('projects').select('id',{count:'exact',head:true});
+ const messages=await adminClient.from('contact_messages').select('id',{count:'exact',head:true});
+ $('admin-project-count').textContent=projects.count??'0';$('admin-message-count').textContent=messages.count??'0';
+ adminDashboardStatus.textContent=(projects.error||messages.error)?'Não foi possível carregar todos os dados.':'Base de dados ligada. O painel completo de gestão será acrescentado nesta área.';
+}
+if(adminClient){
+ $('admin-login-form')?.addEventListener('submit',async e=>{e.preventDefault();adminAuthStatus.textContent='A validar…';const {data,error}=await adminClient.auth.signInWithPassword({email:$('admin-email').value.trim(),password:$('admin-password').value});if(error){adminAuthStatus.textContent='Não foi possível iniciar sessão.';return}adminShowDashboard(data.session)});
+ $('admin-logout')?.addEventListener('click',async()=>{await adminClient.auth.signOut();adminShowLogin('Sessão terminada.')});
+ adminClient.auth.getSession().then(({data})=>{if(data.session)adminShowDashboard(data.session)});
+} else adminShowLogin('Serviço de autenticação indisponível.');
 </script>
 </body>
 </html>
