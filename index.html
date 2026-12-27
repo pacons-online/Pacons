@@ -190,7 +190,7 @@ footer{border-top:3px solid #1D1B18}
 <div class="fim"><div class="w"><h2 class="an" data-i18n="cta_titulo">Tem uma obra em mente?</h2><p data-i18n="cta_texto">Diga-nos o que precisa e onde fica.</p><a class="b" href="/orcamento" data-route="orcamento" data-i18n="nav_orcamento">Pedir orçamento</a></div></div>
 </main>
 
-<section class="p" id="admin" hidden><div class="admin-shell"><a class="v" href="/" data-route="inicio" aria-label="Voltar">←</a><h2>Painel do administrador</h2><div id="admin-login-panel"><p>Área reservada. Introduza o email privado e receba um link de acesso seguro.</p><form id="admin-login-form"><label for="admin-email">Email administrativo</label><input id="admin-email" type="email" autocomplete="email" required><button class="b" type="submit">Enviar link de acesso</button><p id="admin-auth-status" aria-live="polite"></p></form></div><div id="admin-dashboard" hidden><div class="admin-toolbar"><strong id="admin-welcome">Sessão iniciada</strong><button class="b" id="admin-logout" type="button">Sair</button></div><div class="admin-summary"><article><strong id="admin-project-count">—</strong><span>Projectos</span></article><article><strong id="admin-message-count">—</strong><span>Mensagens</span></article></div><p id="admin-dashboard-status" aria-live="polite">A carregar dados...</p></div></div></section>
+<section class="p" id="admin" hidden><div class="admin-shell"><a class="v" href="/" data-route="inicio" aria-label="Voltar">←</a><h2>Painel do administrador</h2><div id="admin-login-panel"><p>Área reservada. Entre com o seu email e palavra-passe administrativa.</p><form id="admin-login-form"><label for="admin-email">Email</label><input id="admin-email" type="email" autocomplete="username" required><label for="admin-password">Password</label><input id="admin-password" type="password" autocomplete="current-password" required><button class="b" type="submit">Entrar</button><p id="admin-auth-status" aria-live="polite"></p></form></div><div id="admin-dashboard" hidden><div class="admin-toolbar"><strong id="admin-welcome">Sessão iniciada</strong><button class="b" id="admin-logout" type="button">Sair</button></div><div class="admin-summary"><article><strong id="admin-project-count">—</strong><span>Projectos</span></article><article><strong id="admin-message-count">—</strong><span>Mensagens</span></article></div><p id="admin-dashboard-status" aria-live="polite">A carregar dados...</p></div></div></section>
 
 <footer><span data-i18n="marca">Pacons Construção Civil</span><br><a class="l" href="tel:+244928315304">+244 928 315 304</a><br><a class="l" href="mailto:pacons@pacons.online">pacons@pacons.online</a><br><span data-i18n="alvara">Alvará n.º 13876/CCOP/IRCCOP/2021</span></footer>
 
@@ -329,16 +329,13 @@ $('photo-lightbox-close').addEventListener('click',closePhoto);photoBox.addEvent
 // Private admin entry point. The publishable key is safe for the browser; RLS protects the data.
 const ADMIN_SUPABASE_URL='https://tilzorlyihwhqarmcvsm.supabase.co';
 const ADMIN_SUPABASE_ANON_KEY='sb_publishable_wjYWhnOM9Ww1pWtePt1RdA_lQt9iwmD';
-const ADMIN_EMAIL='paconspacons@gmail.com';
 const adminClient=window.supabase?.createClient(ADMIN_SUPABASE_URL,ADMIN_SUPABASE_ANON_KEY);
 const adminLoginPanel=$('admin-login-panel'),adminDashboard=$('admin-dashboard'),adminAuthStatus=$('admin-auth-status'),adminDashboardStatus=$('admin-dashboard-status');
 function adminShowLogin(message=''){if(adminLoginPanel)adminLoginPanel.hidden=false;if(adminDashboard)adminDashboard.hidden=true;if(adminAuthStatus)adminAuthStatus.textContent=message}
 async function adminShowDashboard(session){
  if(!adminClient||!session){adminShowLogin('Sessão não encontrada.');return}
- const {data:claimed,error:claimError}=await adminClient.rpc('claim_pacons_admin');
- if(claimError||claimed!==true){await adminClient.auth.signOut();adminShowLogin('Este email não tem acesso de administrador.');return}
- const {data:profile,error:profileError}=await adminClient.from('admin_profiles').select('user_id,email,display_name').eq('user_id',session.user.id).limit(1).maybeSingle();
- if(profileError||!profile){await adminClient.auth.signOut();adminShowLogin('Esta conta não tem acesso de administrador.');return}
+ const {data:profile,error:profileError}=await adminClient.from('admin_profiles').select('user_id,email,display_name,is_active').eq('user_id',session.user.id).limit(1).maybeSingle();
+ if(profileError||!profile||profile.is_active!==true){await adminClient.auth.signOut();adminShowLogin('Sem acesso');return}
  adminLoginPanel.hidden=true;adminDashboard.hidden=false;$('admin-welcome').textContent='Olá, '+(profile.display_name||profile.email);
  const projects=await adminClient.from('projects').select('id',{count:'exact',head:true});
  const messages=await adminClient.from('contact_messages').select('id',{count:'exact',head:true});
@@ -346,7 +343,7 @@ async function adminShowDashboard(session){
  adminDashboardStatus.textContent=(projects.error||messages.error)?'Não foi possível carregar todos os dados.':'Base de dados ligada. O painel completo de gestão será acrescentado nesta área.';
 }
 if(adminClient){
- $('admin-login-form')?.addEventListener('submit',async e=>{e.preventDefault();const email=$('admin-email').value.trim().toLowerCase();if(email!==ADMIN_EMAIL){adminAuthStatus.textContent='Use o email privado autorizado.';return}adminAuthStatus.textContent='A enviar o link…';const {error}=await adminClient.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin+'/admin'}});adminAuthStatus.textContent=error?.status===429?'O limite temporário de emails do Supabase foi atingido. Aguarde antes de pedir outro link.':error?'Não foi possível enviar o link.':'Verifique o email e abra o link recebido para entrar.'});
+ $('admin-login-form')?.addEventListener('submit',async e=>{e.preventDefault();const email=$('admin-email').value.trim().toLowerCase();const password=$('admin-password').value;adminAuthStatus.textContent='A validar…';const {data,error}=await adminClient.auth.signInWithPassword({email,password});if(error){adminAuthStatus.textContent='Email ou password inválidos.';return}await adminShowDashboard(data.session)});
  $('admin-logout')?.addEventListener('click',async()=>{await adminClient.auth.signOut();adminShowLogin('Sessão terminada.')});
  adminClient.auth.getSession().then(({data})=>{if(data.session)adminShowDashboard(data.session)});
 } else adminShowLogin('Serviço de autenticação indisponível.');
