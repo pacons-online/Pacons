@@ -188,6 +188,29 @@ main .fim .w{background:#17181c;color:#fff;border-radius:28px;padding:24px;margi
 #admin .admin-summary strong{display:block;font-size:2rem}
 footer{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;max-width:none}footer br{display:none}footer a{display:inline-flex;align-items:center;min-height:40px}footer small{display:block;width:100%;max-width:880px;margin-top:12px;padding-top:14px;border-top:1px solid rgba(120,125,140,.35);font-size:.85rem}
 </style>
+<style id="melhorias">
+/* sem riscos nos títulos nem nas ligações */
+h2::after{display:none!important}
+a,a:hover{text-decoration:none!important}
+.sv div,.project-heading,main dl{border-top:0!important}
+/* espaçamento */
+body{line-height:1.7}
+main .w{padding-top:56px;padding-bottom:56px}
+.p>div{padding:40px 22px 72px}
+h2{line-height:1.25;margin:0 0 28px}
+h3{line-height:1.3;margin:36px 0 16px}
+p{margin:0 0 18px}
+ol li{padding:12px 0}
+details{padding:20px 0}details p{margin:14px 0 0}
+.p .g{gap:28px;margin-top:28px}
+.p .project-card{padding:24px}
+#menu a{padding:15px 0}
+.atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.atalhos a{display:block;padding:24px;border-radius:12px;background:var(--sur);color:var(--txt);border:1px solid rgba(128,128,128,.25);font-weight:600}
+main .fim .w{max-width:min(840px,calc(100% - 40px));margin:32px auto;padding:36px 28px;background:rgba(255,255,255,.05);border-radius:16px}
+#obras .g img{cursor:zoom-in}
+:root[data-m=escuro]{--bg:#161513;--sur:#211F1B}
+</style>
 </head>
 <body>
 <div id="in" onclick="this.remove()"><i></i></div>
@@ -197,21 +220,10 @@ footer{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:
 
 <main>
 <div class="hero"><div class="w"><h1 data-i18n="hero_h1">Construímos sonhos e renovamos o seu espaço com qualidade e confiança.</h1><p data-i18n="hero_p">Construção de raiz, acabamento, remodelação e vedação de terreno.</p><a class="b" href="/orcamento" data-route="orcamento" data-i18n="nav_orcamento">Pedir orçamento</a> <a class="b o" href="/obras" data-route="obras" data-i18n="cta_obras">Ver obras</a></div></div>
-<div class="s"><div class="w"><h2 class="an" data-i18n="sec_fazemos">O que fazemos</h2><dl class="sv">
-<div><dt data-i18n="svc1_t">Construção desde a raiz</dt><dd data-i18n="svc1_d">Estrutura, betão e alvenaria.</dd></div><div><dt data-i18n="svc2_t">Acabamentos</dt><dd data-i18n="svc2_d">Pintura, tectos falsos e detalhes finais.</dd></div><div><dt data-i18n="svc3_t">Remodelação</dt><dd data-i18n="svc3_d">Renovação de casas e outros espaços.</dd></div><div><dt data-i18n="svc4_t">Vedação de terreno</dt><dd data-i18n="svc4_d">Delimitação e protecção do seu terreno.</dd></div></dl></div></div>
-<div class="s"><div class="w"><h2 class="an">Obras e projectos</h2>
-<article class="project-showcase">
-<div class="project-heading"><h3>Projecto Raiz</h3></div>
-<div class="project-grid" aria-label="Fotografias do Projecto Raiz"><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Cofragem de um pilar escorada com madeira"><img src="assets/obra-pilar.webp" data-i18n-attr="alt:alt_pilar" alt="Cofragem de um pilar escorada com madeira"></button><figcaption data-i18n="cap_pilar">Cofragem de pilar</figcaption></figure><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Paredes de tijolo em construção"><img src="assets/obra-alvenaria.webp" data-i18n-attr="alt:alt_alvenaria" alt="Paredes de tijolo em construção"></button><figcaption data-i18n="cap_alvenaria">Alvenaria</figcaption></figure><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Tecto falso em montagem"><img src="assets/obra-tecto-falso.webp" data-i18n-attr="alt:alt_tecto" alt="Tecto falso em montagem"></button><figcaption data-i18n="cap_tecto">Tecto falso</figcaption></figure><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Pintura decorativa numa parede azul"><img src="assets/obra-pintura.webp" data-i18n-attr="alt:alt_pintura" alt="Pintura decorativa numa parede azul"></button><figcaption data-i18n="cap_pintura">Pintura decorativa</figcaption></figure></div><p class="project-description">Construção de raiz em 11 de Novembro, Camama / Luanda. Fundação, alvenaria, canalização, electricidade, estuque, pintura, tecto falso e ladrilho.</p>
-</article>
-<article class="project-showcase">
-<div class="project-heading"><h3>Projecto Vedação</h3></div>
-<div class="project-grid" aria-label="Fotografias do Projecto Vedação"><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Abertura de valas e preparação do terreno em Camama."><img src="assets/obra-valas.webp" alt="Abertura de valas e preparação do terreno em Camama." loading="lazy"></button><figcaption>Abertura de valas e preparação do terreno em Camama.</figcaption></figure><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Execução de fundação armada com cofragem e aço."><img src="assets/obra-fundacao.webp" alt="Execução de fundação armada com cofragem e aço." loading="lazy"></button><figcaption>Execução de fundação armada com cofragem e aço.</figcaption></figure><figure class="project-tile"><button class="photo-open" type="button" aria-label="Abrir fotografia: Revestimento de fachada e andaimes no Km 44."><img src="assets/obra-fachada.webp" alt="Revestimento de fachada e andaimes no Km 44." loading="lazy"></button><figcaption>Revestimento de fachada e andaimes no Km 44.</figcaption></figure></div><p class="project-description">Vedação e trabalhos exteriores associados no Km 44, província do Icolo e Bengo. Responsável: PACONS. Dono da obra: Angrolider.</p>
-</article>
-<a class="b" href="/obras" data-route="obras" data-i18n="ver_fotos">Ver todas as fotografias</a></div></div>
-<div class="s"><div class="w hub"><a href="/como" data-route="como"><strong>Como pedir orçamento</strong><span>3 passos simples</span></a><a href="/sobre" data-route="sobre"><strong>Sobre nós</strong><span>Quem somos, onde e quando</span></a><a href="/perguntas" data-route="perguntas"><strong>Perguntas frequentes</strong><span>Respostas rápidas</span></a></div></div>
+<div class="s"><div class="w atalhos"><a href="/servicos" data-route="servicos" data-i18n="nav_servicos">Serviços</a><a href="/obras" data-route="obras" data-i18n="nav_obras">Obras</a><a href="/sobre" data-route="sobre" data-i18n="nav_sobre">Sobre nós</a><a href="/orcamento" data-route="orcamento">Orçamento</a><a href="/como" data-route="como">Como pedir</a><a href="/perguntas" data-route="perguntas" data-i18n="sec_faq">Perguntas frequentes</a><a href="/contacto" data-route="contacto" data-i18n="nav_contacto">Contacto</a><a href="/candidaturas" data-route="candidaturas">Candidaturas</a><a href="/partilhar" data-route="partilhar" data-i18n="nav_partilhar">Partilhar site</a></div></div>
 <div class="fim"><div class="w"><h2 class="an" data-i18n="cta_titulo">Tem uma obra em mente?</h2><p data-i18n="cta_texto">Diga-nos o que precisa e onde fica.</p><a class="b" href="/orcamento" data-route="orcamento" data-i18n="nav_orcamento">Pedir orçamento</a></div></div>
 </main>
+
 
 <section class="p" id="como" hidden><div><a class="v" href="/" data-route="inicio" aria-label="Voltar">←</a><h2 data-i18n="sec_como">Como pedir o seu orçamento</h2><ol><li data-i18n="passo1">Escolha o tipo de trabalho.</li><li data-i18n="passo2">Indique o local e os detalhes da obra.</li><li data-i18n="passo3">Envie a mensagem pelo WhatsApp.</li></ol><a class="b" href="/orcamento" data-route="orcamento" data-i18n="comecar">Começar o pedido</a></div></section>
 <section class="p" id="perguntas" hidden><div><a class="v" href="/" data-route="inicio" aria-label="Voltar">←</a><h2 data-i18n="sec_faq">Perguntas frequentes</h2>
@@ -287,7 +299,7 @@ function goRoute(r){const url=r?'/'+r:'/';const back=!r;if(location.pathname===u
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#trretry')){const r=_trPending||curRoute();trHide();goRoute(r)}},true);
 function route(){const r=curRoute();setMenu(false);let show='';if(r){show=(r==='aparencia')?'aparencia':(ROUTES.includes(r)?r:'404')}document.querySelectorAll('.p').forEach(s=>s.hidden=s.id!==show);document.body.style.overflow=show?'hidden':'';document.title=show==='404'?(tstr('nao_encontrada')+' — Pacons'):(show?((document.getElementById(show)?.querySelector('h2')?.textContent||'Pacons')+' — Pacons'):tstr('titulo_home'));const _can=document.querySelector('link[rel=canonical]');if(_can)_can.href='https://www.pacons.online'+(show&&show!=='404'?'/'+show:'/');const _d=document.querySelector('meta[name=description]');if(_d){if(show&&show!=='404'){const _h=document.getElementById(show)?.querySelector('h2')?.textContent;if(_h)_d.content=tstr('desc_rota').replace('{t}',_h)}else _d.content=tstr('desc_home')}}
 addEventListener('popstate',()=>{trHide();route()});
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-i18n="nav_orcamento"]');if(a){e.preventDefault();e.stopImmediatePropagation();setMenu(false);ctaOpen()}},true);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-i18n="nav_orcamento"]');if(a&&!a.closest('#menu')){e.preventDefault();e.stopImmediatePropagation();setMenu(false);ctaOpen()}},true);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#ctab'))return;if(document.getElementById('ctab')&&!document.getElementById('ctab').hidden){e.preventDefault();e.stopImmediatePropagation();return}const a=e.target.closest('a[data-route]');if(!a)return;e.preventDefault();goRoute(a.dataset.route==='inicio'?'':a.dataset.route)});
 addEventListener('hashchange',route);route();
 let P={m:'claro'};
@@ -379,5 +391,6 @@ $('admin-logout')?.addEventListener('click',async()=>{await fetch('/api/logout',
 adminLoad();
 (function(){const areas=[{name:'Direcção de obra e engenharia',desc:'Planeamento, coordenação, acompanhamento, fiscalização e medição de obras.',jobs:['Engenheiro civil','Director de obra','Encarregado','Fiscal','Medidor-orçamentista']},{name:'Projecto e topografia',desc:'Desenvolvimento de projectos, desenho técnico, levantamentos e apoio topográfico.',jobs:['Arquitecto','Desenhador','Topógrafo','Ajudante de topografia']},{name:'Estrutura e alvenaria',desc:'Execução de estruturas, cofragem, armaduras, alvenaria e operações de betão.',jobs:['Pedreiro','Carpinteiro de cofragem','Armador de ferro','Operador de betoneira']},{name:'Acabamentos',desc:'Pintura, ladrilhagem, estuque, tectos falsos, carpintaria e vidraria.',jobs:['Pintor','Ladrilhador','Estucador','Montador de tectos falsos','Carpinteiro','Vidraceiro']},{name:'Instalações',desc:'Execução e manutenção de instalações eléctricas, canalização e climatização.',jobs:['Electricista','Canalizador','Técnico de climatização']},{name:'Serralharia e coberturas',desc:'Trabalhos de serralharia, soldadura, coberturas e impermeabilização.',jobs:['Serralheiro','Soldador','Montador de coberturas','Impermeabilizador']},{name:'Máquinas e transporte',desc:'Operação, condução, manutenção e apoio a máquinas, gruas e transporte.',jobs:['Operador de máquinas','Operador de grua','Motorista','Mecânico']},{name:'Segurança, armazém e administração',desc:'Segurança no trabalho, gestão de armazém, compras, administração e vigilância.',jobs:['Técnico de higiene e segurança','Fiel de armazém','Compras','Administrativo','Guarda']},{name:'Apoio geral',desc:'Funções de apoio à obra, serventes, ajudantes e aprendizagem profissional.',jobs:['Ajudante','Servente','Aprendiz']}];let area=null,job=null;const $=id=>document.getElementById(id),steps=[...document.querySelectorAll('[data-cand-step]')],progress=[...document.querySelectorAll('[data-cand-progress]')];function show(n){steps.forEach(x=>x.hidden=+x.dataset.candStep!==n);progress.forEach(x=>x.classList.toggle('active',+x.dataset.candProgress<=n));}function renderAreas(){const box=$('cand-areas');if(!box)return;box.textContent='';areas.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='cand-card'+(area===i?' selected':'');b.innerHTML='<strong>'+a.name+'</strong><small>'+a.desc+'</small>';b.onclick=()=>{area=i;job=null;renderAreas();renderJobs();show(2)};box.append(b)})}function renderJobs(){const box=$('cand-functions');if(!box||area===null)return;box.textContent='';$('cand-area-choice').textContent='Área seleccionada: '+areas[area].name;areas[area].jobs.forEach((j,i)=>{const b=document.createElement('button');b.type='button';b.className='cand-card'+(job===i?' selected':'');b.innerHTML='<strong>'+j+'</strong>';b.onclick=()=>{job=i;renderJobs();$('cand-function-choice').textContent='Função seleccionada: '+j;show(3)};box.append(b)})}function start(){show(1);$('candidaturas')?.querySelector('h2')?.scrollIntoView({block:'start'})}$('cand-start')?.addEventListener('click',start);document.querySelectorAll('[data-cand-back]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.candBack)));renderAreas();})();
 </script>
+<script id="melhorias-js">document.querySelectorAll('#obras .g img').forEach(function(i){var b=document.createElement('span');b.className='photo-open';i.before(b);b.append(i)})</script>
 </body>
 </html>
