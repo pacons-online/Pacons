@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt" data-editor>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Editar o site — Pacons</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:760px;margin:auto;padding:16px;color:#1d1b18;background:#fff}
+h1{font-size:1.4rem}summary{font-weight:700;font-size:1.1rem;padding:12px 0;cursor:pointer}
+.card{border:1px solid #ccc;border-radius:8px;padding:12px;margin:10px 0}img{max-width:220px;display:block;margin-bottom:8px}
+textarea,input[type=text]{width:100%;box-sizing:border-box;padding:8px;font:inherit;margin:4px 0 8px}
+button{padding:8px 14px;border:0;border-radius:4px;background:#f5c400;font-weight:700;cursor:pointer;margin:4px 8px 4px 0}
+#msg{position:sticky;top:0;background:#fff;padding:8px 0;font-weight:700}
+</style>
+<a href="/admin">← Painel</a> · <a href="/" target="_blank">Ver o site</a>
+<h1>Editar o site</h1><p id="msg" role="status">A carregar…</p><div id="app"></div>
+<script src="/cms.js"></script>
+<script>
+const NAMES={inicio:'Início e rodapé',servicos:'Serviços',obras:'Obras',sobre:'Sobre nós',contacto:'Contacto',candidaturas:'Candidaturas',orcamento:'Pedir orçamento',partilhar:'Partilhar','404':'Página não encontrada'};
+const msg=(t)=>document.getElementById('msg').textContent=t;
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw r.status;return r.json()}
+async function save(key,value){try{msg('A guardar…');await post('/api/content',{key,value});msg('Guardado.');return true}catch(s){msg(s===401?'Sessão terminada. Volte a entrar no painel.':'Não foi possível guardar.');return false}}
+async function upload(file){
+  msg('A enviar a fotografia…');
+  const b=await createImageBitmap(file),k=Math.min(1,1600/Math.max(b.width,b.height));
+  const c=el('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)});
+  c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+  return (await post('/api/photo',{data:c.toDataURL('image/webp',0.82)})).url;
+}
+function photoCard(key,v,isNew){
+  const img=el('img',{src:v.src,alt:''}),cap=el('input',{type:'text',value:v.caption}),file=el('input',{type:'file',accept:'image/*'});
+  const hide=el('input',{type:'checkbox',checked:!!v.hidden}),card=el('div',{className:'card'});
+  file.onchange=async()=>{if(!file.files[0])return;try{v.src=img.src=await upload(file.files[0]);msg('Fotografia enviada. Carregue em Guardar.')}catch(e){msg('Não foi possível enviar a fotografia.')}};
+  const ok=el('button',{textContent:'Guardar',onclick:()=>{v.caption=cap.value.trim();if(!isNew)v.hidden=hide.checked;save(key,v)}});
+  card.append(img,el('label',{},'Trocar fotografia: ',file),el('label',{},el('br'),'Legenda',cap));
+  if(!isNew)card.append(el('label',{},hide,' Esconder do site'),el('br'));
+  card.append(ok);
+  if(isNew)card.append(el('button',{textContent:'Apagar',onclick:async()=>{if(await save(key,null))card.remove()}}));
+  else card.append(el('button',{textContent:'Repor original',onclick:async()=>{if(await save(key,null))location.reload()}}));
+  return card;
+}
+(async()=>{
+  if(!(await fetch('/api/me')).ok){msg('Inicie sessão no painel para editar.');return}
+  const [page,res]=await Promise.all([fetch('/index.html'),fetch('/api/content')]);
+  if(!res.ok){msg('Não foi possível carregar o conteúdo.');return}
+  const data=await res.json(),map=CMS.scan(new DOMParser().parseFromString(await page.text(),'text/html')),app=document.getElementById('app');
+  const c=data.contactos||{},f={};
+  const box=el('details',{},el('summary',{textContent:'Contactos (links de chamada, WhatsApp e email)'}));
+  [['telefone','Telefone','+244928315304'],['whatsapp','WhatsApp (só números, com 244)','244928315304'],['email','Email','pacons@pacons.online']].forEach(([k,label,def])=>{f[k]=el('input',{type:'text',value:c[k]||def});box.append(el('label',{},label,f[k]))});
+  box.append(el('p',{textContent:'O número e o email escritos no ecrã mudam-se nos textos de cada secção.'}),el('button',{textContent:'Guardar',onclick:()=>save('contactos',{telefone:f.telefone.value.trim(),whatsapp:f.whatsapp.value.replace(/\D/g,''),email:f.email.value.trim()})}));
+  app.append(box);
+  const sections=[...new Set([...map.photos,...map.texts].map(x=>x.section))];
+  sections.forEach(id=>{
+    const d=el('details',{},el('summary',{textContent:NAMES[id]||id}));
+    map.photos.filter(p=>p.section===id).forEach(p=>d.append(photoCard(p.key,{src:p.src,caption:p.caption,...data[p.key]},false)));
+    if(id==='obras'){
+      const news=el('div'),add=el('input',{type:'file',accept:'image/*'});
+      Object.keys(data).filter(k=>k.startsWith('new:')).sort().forEach(k=>news.append(photoCard(k,data[k],true)));
+      add.onchange=async()=>{if(!add.files[0])return;try{const v={src:await upload(add.files[0]),caption:'Nova obra'},k='new:'+Date.now();if(await save(k,v))news.append(photoCard(k,v,true));add.value=''}catch(e){msg('Não foi possível enviar a fotografia.')}};
+      d.append(news,el('div',{className:'card'},el('label',{},'Adicionar fotografia às obras: ',add)));
+    }
+    map.texts.filter(t=>t.section===id).forEach(t=>{
+      const a=el('textarea',{value:data[t.key]??t.text,rows:t.text.length>80?4:1});
+      d.append(el('div',{className:'card'},a,el('button',{textContent:'Guardar',onclick:()=>save(t.key,a.value)}),el('button',{textContent:'Repor original',onclick:async()=>{if(await save(t.key,null))a.value=t.text}})));
+    });
+    app.append(d);
+  });
+  msg('Escolha uma secção.');
+})().catch(()=>msg('Não foi possível abrir o editor.'));
+</script>
