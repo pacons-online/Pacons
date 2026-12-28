@@ -172,9 +172,9 @@ form input,form textarea,form select{background:var(--sur2);box-shadow:none}
 
 /* 13. Carregamento e animações */
 #in,#tr{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg)}
-#in{z-index:40;pointer-events:none;animation:some .35s 1.1s forwards}
+#in{z-index:40;cursor:pointer;animation:some .45s 2.4s forwards}
 #tr{z-index:8;top:var(--h)}
-#in i,#tr i{width:56px;height:56px;border:5px solid var(--sur2);border-top-color:var(--cor);border-radius:50%;animation:roda .8s linear infinite}
+#tr i{width:56px;height:56px;border:5px solid var(--sur2);border-top-color:var(--cor);border-radius:50%;animation:roda .8s linear infinite}
 #trerr{position:absolute;bottom:20%;text-align:center}
 #trretry{padding:12px 24px;border:0;border-radius:999px;background:var(--cor);font-weight:600}
 @keyframes roda{to{transform:rotate(360deg)}}
@@ -211,3 +211,12 @@ input,select,textarea{max-width:100%}
  #servicos>div,#obras>div,#sobre>div,#contacto>div,#candidaturas>div{max-width:1640px;padding-left:28px;padding-right:28px}
  .p .g{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
 }
+
+/* 17. Animação de abertura */
+.in-logo{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;max-width:100%}
+.in-grua{width:auto;height:clamp(90px,24vw,170px);animation:grua .8s cubic-bezier(.2,.8,.3,1) both}
+[data-m=escuro] .in-grua{filter:drop-shadow(0 0 1px #fff)}
+.in-nome{display:block;min-width:0}
+.in-nome img{width:min(360px,58vw);height:auto;animation:nome 1s .65s cubic-bezier(.3,1.35,.5,1) both}
+@keyframes grua{from{opacity:0;transform:translateY(60px) scale(.85)}}
+@keyframes nome{from{opacity:0;transform:translateY(-90px)}}

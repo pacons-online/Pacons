@@ -72,7 +72,6 @@ box.append(b);
 $('lq').addEventListener('input',e=>renderLangs(e.target.value));
 renderLangs('');applyLang();try{route()}catch(e){}
 $('wa').addEventListener('click',e=>{const falta=['n','o'].find(i=>!$(i).value.trim());$('erro').textContent=falta?tstr('erro_orc'):'';if(falta){e.preventDefault();$(falta).focus()}});
-try{if(sessionStorage.getItem('in'))$('in').remove();sessionStorage.setItem('in',1)}catch(e){}
 if('IntersectionObserver'in window){R.classList.add('js');const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}));document.querySelectorAll('.an').forEach(e=>io.observe(e))}
 
 const photoBox=$('photo-lightbox'),photoImg=$('photo-lightbox-img');
