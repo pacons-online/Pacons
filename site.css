@@ -60,7 +60,7 @@ nav#menu{position:fixed;top:var(--h);right:0;bottom:0;width:min(420px,100%);z-in
 
 /* 7. Página inicial */
 main,footer{max-width:1040px;margin:auto;padding:12px 14px}
-.hero{position:relative;display:flex;align-items:flex-end;min-height:min(72vh,600px);margin-bottom:16px;border-radius:36px;overflow:hidden;color:#fff;background:linear-gradient(rgba(0,0,0,.05) 25%,rgba(0,0,0,.82)),url(assets/hero.webp) center 60%/cover}
+.hero{position:relative;display:flex;align-items:flex-end;min-height:min(72vh,600px);margin-bottom:16px;border-radius:36px;overflow:hidden;color:#fff;background:linear-gradient(rgba(0,0,0,.05) 25%,rgba(0,0,0,.82)),url(assets/hero-obra.webp) center 45%/cover}
 .hero .w{max-width:760px;margin:0;background:none;box-shadow:none}
 .hero .o{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(12px)}
 .w{width:100%;padding:40px clamp(20px,5vw,48px)}
@@ -220,3 +220,5 @@ input,select,textarea{max-width:100%}
 .in-nome img{width:min(360px,58vw);height:auto;animation:nome 1s .65s cubic-bezier(.3,1.35,.5,1) both}
 @keyframes grua{from{opacity:0;transform:translateY(60px) scale(.85)}}
 @keyframes nome{from{opacity:0;transform:translateY(-90px)}}
+
+@media(min-width:1024px){.hero{min-height:min(84vh,860px);background-position:center,center 24%}}
