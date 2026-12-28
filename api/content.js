@@ -13,7 +13,9 @@ export default async function handler(req, res) {
       return res.status(405).json({ ok: false });
     if (!(await currentAdmin(req, sql))) return res.status(401).json({ ok: false });
     const { key, value } = req.body || {};
-    if (typeof key !== 'string' || !/^(t:|p:|new:|contactos$)/.test(key)) return res.status(400).json({ ok: false });
+    if (typeof key !== 'string' || !/^(t:|p:|new:|contactos$|vagas$)/.test(key)) return res.status(400).json({ ok: false });
+    if (key === 'vagas' && value !== null && (!Array.isArray(value) || value.length > 60 || JSON.stringify(value).length > 100_000))
+      return res.status(400).json({ ok: false });
     if (value === null) await sql`delete from site_content where key = ${key}`;
     else await sql`insert into site_content (key, value) values (${key}, ${JSON.stringify(value)}::jsonb)
       on conflict (key) do update set value = excluded.value`;

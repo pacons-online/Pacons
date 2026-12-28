@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Recrutamento — Pacons</title>
+<style>
+:root{--bg:#F1F2F5;--sur:#fff;--soft:#E9EBF0;--txt:#17181C;--mut:#62656F}
+:root.dark{--bg:#000;--sur:#1C1C1F;--soft:#2A2A2F;--txt:#F4F4F6;--mut:#A7A9B2;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:16px 14px 110px}
+header{display:flex;justify-content:space-between;gap:8px}a.pill{padding:12px 20px;border-radius:999px;background:var(--sur);color:var(--txt);text-decoration:none;font-weight:600}
+h1{font-size:2.4rem;margin:36px 8px 4px}h1+div{margin:0 8px 20px;color:var(--mut)}h2{font-size:1.15rem;margin:8px 8px 14px}
+nav{position:sticky;top:8px;z-index:2;display:flex;gap:4px;overflow-x:auto;margin-bottom:16px;padding:6px;border-radius:999px;background:var(--sur);box-shadow:0 6px 24px rgba(0,0,0,.1)}
+button{min-height:46px;padding:10px 20px;border:0;border-radius:999px;background:var(--soft);color:var(--txt);font:600 .95rem system-ui,sans-serif;cursor:pointer}
+nav button{white-space:nowrap;background:none;text-align:start}
+button.primary,nav button[aria-current=true]{background:#F5C400;color:#17181C}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #FF7A1A;outline-offset:2px}
+@media(min-width:860px){main{display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:20px;align-content:start}main>header,main>h1,main>h1+div{grid-column:1/-1}nav{flex-direction:column;align-self:start;top:16px;border-radius:30px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:24px}
+.card{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:28px;background:var(--sur)}.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+label{font-weight:600;font-size:.9rem}textarea,input[type=text]{display:block;width:100%;margin-top:8px;padding:12px 16px;border:2px solid transparent;border-radius:18px;background:var(--soft);color:inherit;font:inherit;font-weight:400;resize:vertical}
+input[type=file]{display:block;width:100%;margin-top:8px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+#msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:92%;margin:0;padding:12px 22px;border-radius:999px;background:#17181C;color:#fff;font-weight:600;z-index:3}#msg:empty{display:none}
+
+main{display:block!important;max-width:860px}
+.sec{margin:28px 8px 10px;font-size:1rem}
+.cargo{margin-bottom:8px;padding:12px 12px 12px 20px;border-radius:26px;background:var(--sur)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:10px}.topo strong{overflow-wrap:anywhere}
+.topo small{display:block;color:var(--mut);font-weight:400}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px;padding-right:8px}
+form .larga,form .row{grid-column:1/-1}
+input[type=number],input[type=date],select{display:block;width:100%;min-height:48px;margin-top:8px;padding:12px 16px;border:2px solid transparent;border-radius:18px;background:var(--soft);color:inherit;font:inherit;font-weight:400}
+.aberta{outline:2px solid #F5C400}
+</style>
+<main><header><a class="pill" href="/" id="sair">← Sair</a><a class="pill" href="/candidaturas" target="_blank">Ver no site ↗</a></header>
+<h1>Recrutamento</h1><div>Abra uma vaga no cargo pretendido. Só as vagas abertas aparecem no site.</div><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
+<script>
+const CARGOS={'Direcção de obra e engenharia':['Engenheiro civil','Director de obra','Encarregado','Fiscal','Medidor-orçamentista'],'Projecto e topografia':['Arquitecto','Desenhador','Topógrafo','Ajudante de topografia'],'Estrutura e alvenaria':['Pedreiro','Carpinteiro de cofragem','Armador de ferro','Operador de betoneira'],'Acabamentos':['Pintor','Ladrilhador','Estucador','Montador de tectos falsos','Carpinteiro','Vidraceiro'],'Instalações':['Electricista','Canalizador','Técnico de climatização'],'Serralharia e coberturas':['Serralheiro','Soldador','Montador de coberturas','Impermeabilizador'],'Máquinas e transporte':['Operador de máquinas','Operador de grua','Motorista','Mecânico'],'Segurança, armazém e administração':['Técnico de higiene e segurança','Fiel de armazém','Responsável de compras','Administrativo','Guarda'],'Apoio geral':['Ajudante','Servente','Aprendiz']};
+let vagas=[],aberto=null,timer;
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const msg=t=>{const m=$('msg');m.textContent=t;clearTimeout(timer);if(t&&!t.endsWith('…'))timer=setTimeout(()=>m.textContent='',5000)};
+try{if(JSON.parse(localStorage.getItem('pacons')||'{}').m==='escuro')document.documentElement.classList.add('dark')}catch(e){}
+async function gravar(novas){msg('A guardar…');try{const r=await fetch('/api/content',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:'vagas',value:novas})});if(!r.ok)throw r.status;vagas=novas;return true}catch(s){msg(s===401?'Sessão terminada. Volte a entrar em /pacons.':'Não foi possível guardar.');return false}}
+function campo(f,nome,rotulo,v,extra={},larga){const tag=extra.tag||'input';delete extra.tag;const i=el(tag);Object.entries(extra).forEach(([k,x])=>i[k]=x);i.name=nome;i.value=v||'';f.append(el('label',{className:larga?'larga':''},rotulo,i));return i}
+function formulario(cargo,v){const f=el('form');
+campo(f,'num','Número de vagas',v?v.num:1,{type:'number',min:1,max:999,required:true});
+campo(f,'local','Local de trabalho',v&&v.local,{type:'text',maxLength:120,placeholder:'Ex.: Cacuaco, Luanda'});
+const s=el('select',{name:'contrato'});['','Tempo inteiro','Tempo parcial','Por obra','Temporário','Estágio'].forEach(o=>s.append(el('option',{value:o,textContent:o||'Não indicar'})));s.value=v&&v.contrato||'';f.append(el('label',{},'Tipo de contrato',s));
+campo(f,'experiencia','Experiência pedida',v&&v.experiencia,{type:'text',maxLength:120,placeholder:'Ex.: 2 anos'});
+campo(f,'prazo','Candidaturas até (opcional)',v&&v.prazo,{type:'date'});
+campo(f,'descricao','Detalhes da função',v&&v.descricao,{tag:'textarea',rows:4,maxLength:1200},true);
+campo(f,'requisitos','Requisitos',v&&v.requisitos,{tag:'textarea',rows:4,maxLength:1200,placeholder:'Um por linha'},true);
+const ok=el('button',{type:'submit',className:'primary',textContent:v?'Guardar alterações':'Publicar vaga'}),linha=el('div',{className:'row'},ok);
+if(v){const x=el('button',{type:'button',textContent:'Fechar vaga'});let c;x.onclick=async()=>{if(!c){x.textContent='Confirmar?';c=setTimeout(()=>{c=0;x.textContent='Fechar vaga'},3000);return}clearTimeout(c);if(await gravar(vagas.filter(y=>y.cargo!==cargo))){aberto=null;desenhar();msg('Vaga fechada.')}};linha.append(x)}
+f.append(linha);
+f.onsubmit=async e=>{e.preventDefault();ok.disabled=true;const nova={cargo,...Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,x.trim()]))};
+if(await gravar([...vagas.filter(y=>y.cargo!==cargo),nova])){aberto=null;desenhar();msg('Publicada. Já aparece no site.')}else ok.disabled=false};
+return f}
+function linha(cargo){const v=vagas.find(y=>y.cargo===cargo),nome=el('strong',{},cargo);
+if(v)nome.append(el('small',{textContent:'Aberta · '+v.num+(v.num==1?' vaga':' vagas')+(v.prazo?' · até '+v.prazo.split('-').reverse().join('/'):'')}));
+const b=el('button',{type:'button',className:v?'':'primary',textContent:aberto===cargo?'Cancelar':v?'Editar':'Abrir vaga'});b.onclick=()=>{aberto=aberto===cargo?null:cargo;desenhar()};
+const c=el('div',{className:'cargo'+(v?' aberta':'')},el('div',{className:'topo'},nome,b));if(aberto===cargo)c.append(formulario(cargo,v));return c}
+function desenhar(){const app=$('app');app.textContent='';
+app.append(el('h2',{className:'sec',textContent:'Vagas abertas ('+vagas.length+')'}));
+if(vagas.length)vagas.forEach(v=>app.append(linha(v.cargo)));else app.append(el('div',{className:'cargo'},'Nenhuma. O site mostra: «Não temos vagas disponíveis.»'));
+const tem=c=>vagas.some(v=>v.cargo===c),todos=Object.values(CARGOS).flat();
+Object.entries(CARGOS).forEach(([area,lista])=>{const livres=lista.filter(c=>!tem(c));if(!livres.length)return;app.append(el('h2',{className:'sec',textContent:area}));livres.forEach(c=>app.append(linha(c)))});
+const i=el('input',{type:'text',maxLength:80,placeholder:'Nome do cargo'}),ad=el('button',{type:'submit',textContent:'Adicionar'}),f=el('form',{},el('label',{},'Outro cargo',i),el('div',{className:'row'},ad));
+f.onsubmit=e=>{e.preventDefault();const c=i.value.trim();if(!c)return;aberto=c;if(!tem(c)&&!todos.includes(c)){desenhar();$('app').append(el('div',{className:'cargo'},el('div',{className:'topo'},el('strong',{},c)),formulario(c)));$('app').lastChild.scrollIntoView()}else desenhar()};
+app.append(el('h2',{className:'sec',textContent:'Cargo que não está na lista'}),el('div',{className:'cargo'},f))}
+const sair=()=>{try{sessionStorage.removeItem('adm')}catch(e){}return fetch('/api/logout',{method:'POST'}).catch(()=>{})};
+$('sair').onclick=async e=>{e.preventDefault();await sair();location.href='/'};
+(async()=>{let entrou=false;try{entrou=sessionStorage.getItem('adm')==='1'}catch(e){}
+if(!entrou){await sair();msg('Entre primeiro em www.pacons.online/pacons.');return}
+if(!(await fetch('/api/me')).ok){msg('Inicie sessão em /pacons.');return}
+const r=await fetch('/api/content');if(!r.ok)throw 0;const d=await r.json();vagas=Array.isArray(d.vagas)?d.vagas:[];desenhar();msg('')})().catch(()=>msg('Não foi possível abrir o recrutamento.'));
+</script>
+</html>
