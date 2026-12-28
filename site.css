@@ -37,8 +37,6 @@ header>a{display:flex;margin-right:auto}
 #mb[aria-expanded=true] i:nth-child(2){opacity:0}
 #mb[aria-expanded=true] i:nth-child(3){top:23px;transform:rotate(-45deg)}
 
-#adm{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:7px;border:0;border-radius:50%;background:none;color:var(--soft);cursor:pointer}
-#adm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
 /* 4. Menu por grupos */
 nav#menu{position:fixed;top:var(--h);right:0;bottom:0;width:min(420px,100%);z-index:11;overflow:auto;padding:8px 16px 120px;background:var(--bg);box-shadow:-20px 0 60px rgba(0,0,0,.18);animation:entra .22s ease both}

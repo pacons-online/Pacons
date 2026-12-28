@@ -55,7 +55,7 @@ const sair=()=>{try{sessionStorage.removeItem('adm')}catch(e){}return fetch('/ap
 document.getElementById('sair').onclick=async e=>{e.preventDefault();await sair();location.href='/'};
 (async()=>{
   let entrou=false;try{entrou=sessionStorage.getItem('adm')==='1'}catch(e){}
-  if(!entrou){await sair();msg('Entre no painel pelo ícone da pessoa, no topo do site.');return}
+  if(!entrou){await sair();msg('Entre primeiro em www.pacons.online/pacons.');return}
   if(!(await fetch('/api/me')).ok){msg('Inicie sessão no painel para editar.');return}
   const [page,res]=await Promise.all([fetch('/index.html'),fetch('/api/content')]);
   if(!res.ok){msg('Não foi possível carregar o conteúdo.');return}
