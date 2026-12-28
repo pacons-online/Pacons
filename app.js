@@ -84,7 +84,7 @@ const adminLoginPanel=$('admin-login-panel'),adminDashboard=$('admin-dashboard')
 function adminShowLogin(message=''){if(adminLoginPanel)adminLoginPanel.hidden=false;if(adminDashboard)adminDashboard.hidden=true;if(adminAuthStatus)adminAuthStatus.textContent=message}
 async function adminLoad(){
  try{const r=await fetch('/api/me');if(!r.ok){adminShowLogin();return false}const d=await r.json();
- adminLoginPanel.hidden=true;adminDashboard.hidden=false;$('admin-welcome').textContent='Olá, '+(d.display_name||d.email);return true}
+ adminLoginPanel.hidden=true;adminDashboard.hidden=false;$('admin-welcome').textContent='Olá, '+(d.display_name||d.email);try{sessionStorage.setItem('adm-nome',$('admin-welcome').textContent)}catch(e){}return true}
  catch(e){adminShowLogin('Serviço indisponível.');return false}
 }
 document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye),v=i.type==='password';i.type=v?'text':'password';b.setAttribute('aria-pressed',v);b.setAttribute('aria-label',v?'Ocultar senha':'Mostrar senha')});
@@ -123,6 +123,19 @@ new MutationObserver(desenhar).observe(document.documentElement,{attributes:true
 const antes=route;route=function(){antes();if(curRoute()==='candidaturas')carregar()};
 desenhar();carregar()})();
 
+/* projectos publicados pelo administrador */
+(function(){const box=$('projectos');if(!box)return;
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
+const E={en:{'Em curso':'In progress','Concluído':'Completed'},fr:{'Em curso':'En cours','Concluído':'Terminé'}};
+let lista=[];
+function desenhar(){box.replaceChildren(...lista.filter(p=>p&&p.titulo).map(p=>{const c=el('article','projecto');
+const fotos=(Array.isArray(p.fotos)?p.fotos:[]).filter(u=>typeof u==='string'&&/^\/api\/photo\?id=\d+$/.test(u));
+if(fotos.length){const g=el('div','projecto-fotos');fotos.forEach(u=>{const b=el('span','photo-open'),i=el('img');i.src=u;i.alt=p.titulo;i.loading='lazy';i.onerror=()=>b.remove();b.append(i);g.append(b)});c.append(g)}
+c.append(el('h3','',p.titulo));const info=[p.local,(E[LANG]||{})[p.estado]||p.estado].filter(Boolean).join(' · ');if(info)c.append(el('p','projecto-info',info));if(p.descricao)c.append(el('p','vaga-txt',p.descricao));return c}))}
+async function carregar(){try{const r=await fetch('/api/content');if(!r.ok)return;const d=await r.json();lista=Array.isArray(d.projectos)?d.projectos:[];desenhar()}catch(e){}}
+new MutationObserver(desenhar).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const antes=route;route=function(){antes();if(curRoute()==='obras')carregar()};carregar()})();
+
 /* página activa e ampliação das fotografias */
 function marcaActiva(){const r=curRoute();document.querySelectorAll('#menu a[data-route]').forEach(a=>{const x=a.dataset.route==='inicio'?'':a.dataset.route;if(x===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 const _route=route;route=function(){_route();marcaActiva()};
@@ -137,7 +150,7 @@ const esquecerVolta=()=>{try{sessionStorage.removeItem('adm-volta')}catch(e){}};
 $('admin-dashboard').addEventListener('click',e=>{if(e.target.closest('a'))try{sessionStorage.setItem('adm-volta','1')}catch(_){}});
 addEventListener('pageshow',e=>{if(e.persisted)esquecerVolta()});
 if(curRoute()!=='pacons'&&ler('adm')){esquecerVolta();adminSair()}
-async function adminAbrir(){adminAberto=true;const volta=ler('adm-volta')&&ler('adm');esquecerVolta();if(volta&&await adminLoad())return;await adminSair();if(adminChanging)adminMode(false);$('admin-login-form').reset();adminShowLogin();adminAberto=true}
+async function adminAbrir(){adminAberto=true;const volta=ler('adm-volta')&&ler('adm');esquecerVolta();if(volta){let nome='';try{nome=sessionStorage.getItem('adm-nome')||''}catch(e){}adminAuthStatus.textContent='';adminLoginPanel.hidden=true;adminDashboard.hidden=false;if(nome)$('admin-welcome').textContent=nome;if(await adminLoad())return}await adminSair();if(adminChanging)adminMode(false);$('admin-login-form').reset();adminShowLogin();adminAberto=true}
 const _fechar=route;route=function(){_fechar();if(curRoute()==='pacons'){if(!adminAberto)adminAbrir()}else if(adminAberto){adminAberto=false;esquecerVolta();adminShowLogin();adminSair()}};
 if(curRoute()==='pacons')route();
 

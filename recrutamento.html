@@ -36,6 +36,7 @@ h1{margin-top:22px;font-size:2rem}
 </style>
 <main><header><a class="volta" href="/pacons" aria-label="Voltar ao painel" title="Voltar ao painel">←</a></header>
 <h1>Recrutamento</h1><div>Abra uma vaga no cargo pretendido. Só as vagas abertas aparecem no site.</div><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
+<script>document.querySelector('.volta').addEventListener('click',e=>{if(history.length>1&&/\/pacons$/.test(document.referrer.split(/[?#]/)[0])){e.preventDefault();history.back()}});</script>
 <script>
 const CARGOS={'Direcção de obra e engenharia':['Engenheiro civil','Director de obra','Encarregado','Fiscal','Medidor-orçamentista'],'Projecto e topografia':['Arquitecto','Desenhador','Topógrafo','Ajudante de topografia'],'Estrutura e alvenaria':['Pedreiro','Carpinteiro de cofragem','Armador de ferro','Operador de betoneira'],'Acabamentos':['Pintor','Ladrilhador','Estucador','Montador de tectos falsos','Carpinteiro','Vidraceiro'],'Instalações':['Electricista','Canalizador','Técnico de climatização'],'Serralharia e coberturas':['Serralheiro','Soldador','Montador de coberturas','Impermeabilizador'],'Máquinas e transporte':['Operador de máquinas','Operador de grua','Motorista','Mecânico'],'Segurança, armazém e administração':['Técnico de higiene e segurança','Fiel de armazém','Responsável de compras','Administrativo','Guarda'],'Apoio geral':['Ajudante','Servente','Aprendiz']};
 let vagas=[],aberto=null,timer;

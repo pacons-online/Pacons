@@ -23,8 +23,11 @@ input[type=file]{display:block;width:100%;margin-top:8px}.row{display:flex;flex-
 #msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:92%;margin:0;padding:12px 22px;border-radius:999px;background:#17181C;color:#fff;font-weight:600;z-index:3}#msg:empty{display:none}
 .volta{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sur);color:var(--txt);font-size:1.35rem;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.08)}
 h1{margin-top:22px;font-size:2rem}
+nav{display:none!important}
+main{display:block!important;max-width:860px}
 </style>
-<main><header><a class="volta" href="/pacons" aria-label="Voltar ao painel" title="Voltar ao painel">←</a></header><h1>Editar o site</h1><div>Escolha uma secção, altere e guarde.</div><nav aria-label="Secções"></nav><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
+<main><header><a class="volta" href="/pacons" aria-label="Voltar ao painel" title="Voltar ao painel">←</a></header><h1 id="titulo">Editar o site</h1><div>Altere e guarde.</div><nav aria-label="Secções"></nav><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
+<script>document.querySelector('.volta').addEventListener('click',e=>{if(history.length>1&&/\/pacons$/.test(document.referrer.split(/[?#]/)[0])){e.preventDefault();history.back()}});</script>
 <script src="/cms.js"></script>
 <script>
 const NAMES={como:'Como pedir',perguntas:'Perguntas frequentes',inicio:'Início',servicos:'Serviços',obras:'Obras',sobre:'Sobre nós',como:'Como pedir',perguntas:'Perguntas frequentes',contacto:'Contacto',candidaturas:'Candidaturas',orcamento:'Pedir orçamento',partilhar:'Partilhar','404':'Página não encontrada'};
@@ -90,7 +93,7 @@ const sair=()=>{try{sessionStorage.removeItem('adm')}catch(e){}return fetch('/ap
   tab('Links de contacto',el('section',{},el('h2',{textContent:'Links de contacto'}),box));
   const ordem=['inicio','servicos','obras','sobre','orcamento','como','perguntas','contacto','Links de contacto','candidaturas','partilhar','404'].map(x=>NAMES[x]||x);
   tabs.sort((a,b)=>ordem.indexOf(a[0].textContent)-ordem.indexOf(b[0].textContent)).forEach(([b])=>nav.append(b));
-  const abrir=()=>{const h=location.hash.slice(1),n=h==='links'?'Links de contacto':NAMES[h]||h;(tabs.find(([b])=>b.textContent===n)||tabs[0])[0].click()};
+  const abrir=()=>{const h=location.hash.slice(1),n=h==='links'?'Links de contacto':NAMES[h]||h;const t=(tabs.find(([b])=>b.textContent===n)||tabs[0])[0];t.click();document.getElementById('titulo').textContent=t.textContent};
   addEventListener('hashchange',abrir);abrir();
   msg('');
 })().catch(()=>msg('Não foi possível abrir o editor.'));

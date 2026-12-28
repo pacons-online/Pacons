@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Projectos — Pacons</title>
+<style>
+:root{--bg:#F1F2F5;--sur:#fff;--soft:#E9EBF0;--txt:#17181C;--mut:#62656F}
+:root.dark{--bg:#000;--sur:#1C1C1F;--soft:#2A2A2F;--txt:#F4F4F6;--mut:#A7A9B2;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:16px 14px 110px}
+header{display:flex;justify-content:space-between;gap:8px}a.pill{padding:12px 20px;border-radius:999px;background:var(--sur);color:var(--txt);text-decoration:none;font-weight:600}
+h1{font-size:2.4rem;margin:36px 8px 4px}h1+div{margin:0 8px 20px;color:var(--mut)}h2{font-size:1.15rem;margin:8px 8px 14px}
+nav{position:sticky;top:8px;z-index:2;display:flex;gap:4px;overflow-x:auto;margin-bottom:16px;padding:6px;border-radius:999px;background:var(--sur);box-shadow:0 6px 24px rgba(0,0,0,.1)}
+button{min-height:46px;padding:10px 20px;border:0;border-radius:999px;background:var(--soft);color:var(--txt);font:600 .95rem system-ui,sans-serif;cursor:pointer}
+nav button{white-space:nowrap;background:none;text-align:start}
+button.primary,nav button[aria-current=true]{background:#F5C400;color:#17181C}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #FF7A1A;outline-offset:2px}
+@media(min-width:860px){main{display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:20px;align-content:start}main>header,main>h1,main>h1+div{grid-column:1/-1}nav{flex-direction:column;align-self:start;top:16px;border-radius:30px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:24px}
+.card{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:28px;background:var(--sur)}.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+label{font-weight:600;font-size:.9rem}textarea,input[type=text]{display:block;width:100%;margin-top:8px;padding:12px 16px;border:2px solid transparent;border-radius:18px;background:var(--soft);color:inherit;font:inherit;font-weight:400;resize:vertical}
+input[type=file]{display:block;width:100%;margin-top:8px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+#msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:92%;margin:0;padding:12px 22px;border-radius:999px;background:#17181C;color:#fff;font-weight:600;z-index:3}#msg:empty{display:none}
+.volta{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sur);color:var(--txt);font-size:1.35rem;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+h1{margin-top:22px;font-size:2rem}
+nav{display:none!important}
+main{display:block!important;max-width:860px}
+input[type=date],select{display:block;width:100%;min-height:48px;margin-top:8px;padding:12px 16px;border:2px solid transparent;border-radius:18px;background:var(--soft);color:inherit;font:inherit;font-weight:400}
+form.card{margin-bottom:24px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.fotos div{display:flex;flex-direction:column;gap:4px}.fotos img{aspect-ratio:1;border-radius:18px}.fotos button{min-height:36px;padding:6px}
+</style>
+<main><header><a class="volta" href="/pacons" aria-label="Voltar ao painel" title="Voltar ao painel">←</a></header>
+<h1>Projectos</h1><div>Publique um projecto. Aparece na página Obras do site.</div><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
+<script>document.querySelector('.volta').addEventListener('click',e=>{if(history.length>1&&/\/pacons$/.test(document.referrer.split(/[?#]/)[0])){e.preventDefault();history.back()}});</script>
+<script>
+let projectos=[],timer;
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const msg=t=>{const m=$('msg');m.textContent=t;clearTimeout(timer);if(t&&!t.endsWith('…'))timer=setTimeout(()=>m.textContent='',5000)};
+try{if(JSON.parse(localStorage.getItem('pacons')||'{}').m==='escuro')document.documentElement.classList.add('dark')}catch(e){}
+async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw r.status;return r.json()}
+const erro=(s,t)=>msg(s===401?'Sessão terminada. Volte a entrar em /pacons.':t);
+async function gravar(novos){msg('A guardar…');try{await post('/api/content',{key:'projectos',value:novos});projectos=novos;return true}catch(s){erro(s,'Não foi possível guardar.');return false}}
+async function enviar(file){const b=await createImageBitmap(file),k=Math.min(1,1600/Math.max(b.width,b.height));
+const c=el('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)});c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+return (await post('/api/photo',{data:c.toDataURL('image/webp',0.82)})).url}
+function formulario(p){const fotos=[...(p?.fotos||[])],f=el('form',{className:'card'});
+const titulo=el('input',{type:'text',required:true,maxLength:120,value:p?.titulo||'',placeholder:'Ex.: Moradia no Kilamba'});
+const local=el('input',{type:'text',maxLength:120,value:p?.local||''});
+const estado=el('select',{},...['Em curso','Concluído'].map(o=>el('option',{value:o,textContent:o})));estado.value=p?.estado||'Em curso';
+const descricao=el('textarea',{rows:4,maxLength:1200,value:p?.descricao||''});
+const caixa=el('div',{className:'fotos'}),ficheiros=el('input',{type:'file',accept:'image/*',multiple:true});
+const ver=()=>caixa.replaceChildren(...fotos.map((u,i)=>el('div',{},el('img',{src:u,alt:''}),el('button',{type:'button',textContent:'Retirar',onclick:()=>{fotos.splice(i,1);ver()}}))));ver();
+const ok=el('button',{type:'submit',className:'primary',textContent:p?'Guardar alterações':'Publicar projecto'}),linha=el('div',{className:'row'},ok);
+ficheiros.onchange=async()=>{ok.disabled=true;try{for(const x of [...ficheiros.files]){if(fotos.length>=12){msg('Máximo de 12 fotografias por projecto.');break}msg('A enviar a fotografia…');fotos.push(await enviar(x));ver()}msg('')}catch(s){erro(s,'Não foi possível enviar a fotografia.')}ficheiros.value='';ok.disabled=false};
+if(p){let c;const x=el('button',{type:'button',textContent:'Apagar projecto'});x.onclick=async()=>{if(!c){x.textContent='Confirmar?';c=setTimeout(()=>{c=0;x.textContent='Apagar projecto'},3000);return}clearTimeout(c);if(await gravar(projectos.filter(y=>y.id!==p.id))){desenhar();msg('Projecto apagado.')}};linha.append(x)}
+f.append(el('label',{},'Nome do projecto',titulo),el('label',{},'Local',local),el('label',{},'Estado',estado),el('label',{},'Descrição',descricao),el('label',{},'Fotografias',ficheiros),caixa,linha);
+f.onsubmit=async e=>{e.preventDefault();if(!titulo.value.trim())return;ok.disabled=true;
+const novo={id:p?.id||Date.now(),titulo:titulo.value.trim(),local:local.value.trim(),estado:estado.value,descricao:descricao.value.trim(),fotos};
+if(await gravar(p?projectos.map(y=>y.id===p.id?novo:y):[novo,...projectos])){desenhar();msg(p?'Guardado.':'Publicado. Já aparece no site.')}else ok.disabled=false};
+return f}
+function desenhar(){$('app').replaceChildren(el('h2',{textContent:'Novo projecto'}),formulario(),el('h2',{textContent:'Publicados ('+projectos.length+')'}),...projectos.map(formulario))}
+(async()=>{let entrou=false;try{entrou=sessionStorage.getItem('adm')==='1'}catch(e){}
+if(!entrou){msg('Entre primeiro em www.pacons.online/pacons.');return}
+if(!(await fetch('/api/me')).ok){msg('Inicie sessão em /pacons.');return}
+const r=await fetch('/api/content');if(!r.ok)throw 0;const d=await r.json();projectos=Array.isArray(d.projectos)?d.projectos:[];desenhar();msg('')})().catch(()=>msg('Não foi possível abrir os projectos.'));
+</script>
+</html>
