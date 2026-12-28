@@ -15,9 +15,10 @@
 <meta name="theme-color" content="#F5C400">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFFFFF'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%231D1B18'%3EP%3C/text%3E%3Crect x='10' y='48' width='44' height='4' fill='%23F5C400'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/site.css?v=9">
 </head>
 <body>
+<noscript><p style="margin:0;padding:12px 16px;background:#F5C400;color:#111;text-align:center">Active o JavaScript para usar todas as funções do site.</p></noscript>
 <div id="in" onclick="this.remove()" aria-hidden="true"><div class="in-logo"><img class="in-grua" src="/grua.svg" alt=""><picture class="in-nome"><img class="logo-claro" src="/assets/logo-nome.webp" alt=""><img class="logo-escuro" src="/assets/logo-nome-escuro.webp" alt=""></picture></div></div>
 <script>try{if(sessionStorage.getItem('in'))document.getElementById('in').remove();else sessionStorage.setItem('in','1')}catch(e){}</script>
 <div id="tr" hidden role="status" aria-live="polite"><i></i><div id="trerr" hidden><p data-i18n="erro_carregar">Não foi possível carregar. Tente de novo.</p><button type="button" id="trretry" data-i18n="tentar_novo">Tentar de novo</button></div></div>
@@ -101,6 +102,6 @@
 <section class="p" id="404" hidden><div><a class="v" href="/" data-route="inicio" data-i18n-attr="aria-label:voltar" aria-label="Voltar">←</a><h2 data-i18n="nao_encontrada">Página não encontrada</h2><p data-i18n="nao_encontrada_p">Esta página não existe ou foi movida.</p><p><a class="b" href="/" data-route="inicio" data-i18n="ir_inicio">Ir para o início</a> <a class="b" href="/contacto" data-route="contacto" data-i18n="nav_contacto">Contacto</a></p></div></section>
 <div class="photo-lightbox" id="photo-lightbox" hidden><button type="button" class="photo-lightbox-close" id="photo-lightbox-close" aria-label="Fechar">×</button><img id="photo-lightbox-img" alt=""></div><div class="cta-backdrop" id="ctab" hidden><div class="cta-box" role="dialog" aria-modal="true" aria-labelledby="ctat"><button type="button" class="cta-close" id="ctaclose" data-i18n-attr="aria-label:cta_fechar" aria-label="Fechar">×</button><h2 id="ctat" data-i18n="cta_titulo_janela">Como quer pedir o orçamento ou informações?</h2><a class="cta-opt" id="cta-wa" href="https://wa.me/244928315304" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span><span><span data-i18n="cta_whats">WhatsApp</span><small data-i18n="cta_tel_rot">+244 928 315 304</small></span></a><a class="cta-opt" id="cta-mail" href="mailto:pacons@pacons.online"><span class="ic" aria-hidden="true">✉️</span><span><span data-i18n="cta_email">E-mail</span><small data-i18n="cta_email_rot">pacons@pacons.online</small></span></a><a class="cta-opt" href="tel:+244928315304"><span class="ic" aria-hidden="true">📞</span><span><span data-i18n="cta_ligar">Chamada</span><small data-i18n="cta_tel_rot">+244 928 315 304</small></span></a><button type="button" class="cta-opt" id="cta-form"><span class="ic" aria-hidden="true">📝</span><span><span data-i18n="cta_form">Formulário</span></span></button></div></div>
 <script src="/cms.js"></script>
-<script src="/app.js?v=7"></script>
+<script src="/app.js?v=8"></script>
 </body>
 </html>

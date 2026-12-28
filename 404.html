@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Página não encontrada — Pacons</title>
+<style>
+:root{--bg:#F1F2F5;--card:#fff;--fg:#111;--mut:#5f636b;--soft:#E9EAEF}
+[data-m=escuro]{--bg:#000;--card:#1b1c1f;--fg:#f5f5f5;--mut:#a9acb3;--soft:#2a2c31}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+main{width:100%;max-width:520px;background:var(--card);border-radius:36px;padding:40px 24px}
+img{width:187px;height:auto}
+.escuro{display:none}[data-m=escuro] .escuro{display:inline}[data-m=escuro] .claro{display:none}
+.n{margin:24px 0 0;font-size:clamp(88px,26vw,140px);font-weight:800;line-height:1;letter-spacing:-.04em;color:#F5C400}
+h1{margin:8px 0;font-size:clamp(24px,6vw,32px);line-height:1.2}
+p{margin:0;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+a.b{padding:13px 26px;border-radius:999px;background:var(--soft);color:var(--fg);font-weight:600;text-decoration:none}
+a.b.pri{background:#F5C400;color:#111}
+</style>
+</head>
+<body>
+<main>
+<a href="/" aria-label="Pacons"><img class="claro" src="/assets/logo-pacons.webp" width="187" height="52" alt="Pacons Construção Civil"><img class="escuro" src="/assets/logo-pacons-escuro.webp" width="187" height="52" alt="Pacons Construção Civil"></a>
+<p class="n" aria-hidden="true">404</p>
+<h1 id="t">Página não encontrada</h1>
+<p id="d">Esta página não existe ou foi movida.</p>
+<nav><a class="b pri" id="i" href="/">Ir para o início</a><a class="b" id="c" href="/contacto">Contacto</a></nav>
+</main>
+<script>
+try{if((JSON.parse(localStorage.getItem('pacons'))||{}).m==='escuro')document.documentElement.dataset.m='escuro'}catch(e){}
+try{var l=localStorage.getItem('pacons-lang'),T={en:['Page not found','This page does not exist or has been moved.','Go to home page','Contact'],fr:['Page introuvable',"Cette page n'existe pas ou a été déplacée.","Aller à l'accueil",'Contact']}[l];
+if(T){document.documentElement.lang=l;['t','d','i','c'].forEach(function(id,k){document.getElementById(id).textContent=T[k]});document.title=T[0]+' — Pacons'}}catch(e){}
+</script>
+</body>
+</html>

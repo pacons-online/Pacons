@@ -113,3 +113,12 @@ let adminAberto=false;
 async function adminAbrir(){setMenu(false);await adminSair();if(adminChanging)adminMode(false);$('admin-login-form').reset();adminShowLogin();document.querySelectorAll('.p').forEach(s=>s.hidden=s.id!=='admin');document.body.style.overflow='hidden';adminAberto=true}
 $('adm').onclick=adminAbrir;
 const _fechar=route;route=function(){_fechar();if(adminAberto&&$('admin').hidden){adminAberto=false;adminShowLogin();adminSair()}};
+
+// Avisos de erro: sem internet e fotografias que não carregam.
+(function(){const M={pt:'Sem ligação à internet.',en:'No internet connection.',fr:'Pas de connexion internet.'};
+const n=document.createElement('div');n.className='semrede';n.setAttribute('role','status');n.hidden=true;document.body.appendChild(n);
+const f=()=>{n.textContent=M[LANG]||M.pt;n.hidden=navigator.onLine};addEventListener('online',f);addEventListener('offline',f);f();
+const falhou=i=>{const g=i.tagName==='IMG'&&i.closest('figure');if(g)g.hidden=true};
+document.addEventListener('error',e=>falhou(e.target),true);
+document.querySelectorAll('figure img').forEach(i=>{if(i.complete&&i.getAttribute('src')&&!i.naturalWidth&&i.loading!=='lazy')falhou(i)});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})})();
