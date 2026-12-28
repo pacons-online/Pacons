@@ -31,8 +31,10 @@ form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1
 form .larga,form .row{grid-column:1/-1}
 input[type=number],input[type=date],select{display:block;width:100%;min-height:48px;margin-top:8px;padding:12px 16px;border:2px solid transparent;border-radius:18px;background:var(--soft);color:inherit;font:inherit;font-weight:400}
 .aberta{outline:2px solid #F5C400}
+.volta{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sur);color:var(--txt);font-size:1.35rem;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+h1{margin-top:22px;font-size:2rem}
 </style>
-<main><header><a class="pill" href="/" id="sair">← Sair</a><a class="pill" href="/candidaturas" target="_blank">Ver no site ↗</a></header>
+<main><header><a class="volta" href="/pacons" aria-label="Voltar ao painel" title="Voltar ao painel">←</a></header>
 <h1>Recrutamento</h1><div>Abra uma vaga no cargo pretendido. Só as vagas abertas aparecem no site.</div><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
 <script>
 const CARGOS={'Direcção de obra e engenharia':['Engenheiro civil','Director de obra','Encarregado','Fiscal','Medidor-orçamentista'],'Projecto e topografia':['Arquitecto','Desenhador','Topógrafo','Ajudante de topografia'],'Estrutura e alvenaria':['Pedreiro','Carpinteiro de cofragem','Armador de ferro','Operador de betoneira'],'Acabamentos':['Pintor','Ladrilhador','Estucador','Montador de tectos falsos','Carpinteiro','Vidraceiro'],'Instalações':['Electricista','Canalizador','Técnico de climatização'],'Serralharia e coberturas':['Serralheiro','Soldador','Montador de coberturas','Impermeabilizador'],'Máquinas e transporte':['Operador de máquinas','Operador de grua','Motorista','Mecânico'],'Segurança, armazém e administração':['Técnico de higiene e segurança','Fiel de armazém','Responsável de compras','Administrativo','Guarda'],'Apoio geral':['Ajudante','Servente','Aprendiz']};
@@ -70,7 +72,6 @@ const i=el('input',{type:'text',maxLength:80,placeholder:'Nome do cargo'}),ad=el
 f.onsubmit=e=>{e.preventDefault();const c=i.value.trim();if(!c)return;aberto=c;if(!tem(c)&&!todos.includes(c)){desenhar();$('app').append(el('div',{className:'cargo'},el('div',{className:'topo'},el('strong',{},c)),formulario(c)));$('app').lastChild.scrollIntoView()}else desenhar()};
 app.append(el('h2',{className:'sec',textContent:'Cargo que não está na lista'}),el('div',{className:'cargo'},f))}
 const sair=()=>{try{sessionStorage.removeItem('adm')}catch(e){}return fetch('/api/logout',{method:'POST'}).catch(()=>{})};
-$('sair').onclick=async e=>{e.preventDefault();await sair();location.href='/'};
 (async()=>{let entrou=false;try{entrou=sessionStorage.getItem('adm')==='1'}catch(e){}
 if(!entrou){await sair();msg('Entre primeiro em www.pacons.online/pacons.');return}
 if(!(await fetch('/api/me')).ok){msg('Inicie sessão em /pacons.');return}

@@ -21,8 +21,10 @@ button.primary,nav button[aria-current=true]{background:#F5C400;color:#17181C}bu
 label{font-weight:600;font-size:.9rem}textarea,input[type=text]{display:block;width:100%;margin-top:8px;padding:12px 16px;border:2px solid transparent;border-radius:18px;background:var(--soft);color:inherit;font:inherit;font-weight:400;resize:vertical}
 input[type=file]{display:block;width:100%;margin-top:8px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 #msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:92%;margin:0;padding:12px 22px;border-radius:999px;background:#17181C;color:#fff;font-weight:600;z-index:3}#msg:empty{display:none}
+.volta{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sur);color:var(--txt);font-size:1.35rem;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+h1{margin-top:22px;font-size:2rem}
 </style>
-<main><header><a class="pill" href="/" id="sair">← Sair do editor</a><a class="pill" href="/" target="_blank">Ver o site ↗</a></header><h1>Editar o site</h1><div>Escolha uma secção, altere e guarde.</div><nav aria-label="Secções"></nav><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
+<main><header><a class="volta" href="/pacons" aria-label="Voltar ao painel" title="Voltar ao painel">←</a></header><h1>Editar o site</h1><div>Escolha uma secção, altere e guarde.</div><nav aria-label="Secções"></nav><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
 <script src="/cms.js"></script>
 <script>
 const NAMES={como:'Como pedir',perguntas:'Perguntas frequentes',inicio:'Início',servicos:'Serviços',obras:'Obras',sobre:'Sobre nós',como:'Como pedir',perguntas:'Perguntas frequentes',contacto:'Contacto',candidaturas:'Candidaturas',orcamento:'Pedir orçamento',partilhar:'Partilhar','404':'Página não encontrada'};
@@ -52,7 +54,6 @@ function photoCard(key,v,isNew){
   return card;
 }
 const sair=()=>{try{sessionStorage.removeItem('adm')}catch(e){}return fetch('/api/logout',{method:'POST'}).catch(()=>{})};
-document.getElementById('sair').onclick=async e=>{e.preventDefault();await sair();location.href='/'};
 (async()=>{
   let entrou=false;try{entrou=sessionStorage.getItem('adm')==='1'}catch(e){}
   if(!entrou){await sair();msg('Entre primeiro em www.pacons.online/pacons.');return}
@@ -62,7 +63,7 @@ document.getElementById('sair').onclick=async e=>{e.preventDefault();await sair(
   const data=await res.json(),map=CMS.scan(new DOMParser().parseFromString(await page.text(),'text/html')),app=document.getElementById('app');
   const nav=document.querySelector('nav'),tabs=[];
   const tab=(name,panel)=>{const b=el('button',{textContent:name,type:'button',onclick:()=>tabs.forEach(([x,p])=>{p.hidden=x!==b;x.setAttribute('aria-current',x===b)})});tabs.push([b,panel]);nav.append(b);app.append(panel)};
-  const sections=[...new Set([...map.photos,...map.texts].map(x=>x.section))];
+  const sections=[...new Set([...map.photos,...map.texts].map(x=>x.section))].filter(id=>id!=='partilhar'&&id!=='404');
   sections.forEach(id=>{
     const d=el('section'),photos=map.photos.filter(p=>p.section===id),texts=map.texts.filter(t=>t.section===id&&(id!=='inicio'||t.el.closest('main')));
     if(photos.length){

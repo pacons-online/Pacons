@@ -132,8 +132,13 @@ document.querySelectorAll('.p .g figure>img').forEach(i=>{const b=document.creat
 /* painel: abre só pelo endereço /pacons e pede sempre a palavra-passe */
 const adminSair=()=>{try{sessionStorage.removeItem('adm')}catch(e){}return fetch('/api/logout',{method:'POST'}).catch(()=>{})};
 let adminAberto=false;
-async function adminAbrir(){adminAberto=true;await adminSair();if(adminChanging)adminMode(false);$('admin-login-form').reset();adminShowLogin();adminAberto=true}
-const _fechar=route;route=function(){_fechar();if(curRoute()==='pacons'){if(!adminAberto)adminAbrir()}else if(adminAberto){adminAberto=false;adminShowLogin();adminSair()}};
+const ler=k=>{try{return sessionStorage.getItem(k)==='1'}catch(e){return false}};
+const esquecerVolta=()=>{try{sessionStorage.removeItem('adm-volta')}catch(e){}};
+$('admin-dashboard').addEventListener('click',e=>{if(e.target.closest('a'))try{sessionStorage.setItem('adm-volta','1')}catch(_){}});
+addEventListener('pageshow',e=>{if(e.persisted)esquecerVolta()});
+if(curRoute()!=='pacons'&&ler('adm')){esquecerVolta();adminSair()}
+async function adminAbrir(){adminAberto=true;const volta=ler('adm-volta')&&ler('adm');esquecerVolta();if(volta&&await adminLoad())return;await adminSair();if(adminChanging)adminMode(false);$('admin-login-form').reset();adminShowLogin();adminAberto=true}
+const _fechar=route;route=function(){_fechar();if(curRoute()==='pacons'){if(!adminAberto)adminAbrir()}else if(adminAberto){adminAberto=false;esquecerVolta();adminShowLogin();adminSair()}};
 if(curRoute()==='pacons')route();
 
 // Avisos de erro: sem internet e fotografias que não carregam.
