@@ -22,7 +22,7 @@ label{font-weight:600;font-size:.9rem}textarea,input[type=text]{display:block;wi
 input[type=file]{display:block;width:100%;margin-top:8px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 #msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:92%;margin:0;padding:12px 22px;border-radius:999px;background:#17181C;color:#fff;font-weight:600;z-index:3}#msg:empty{display:none}
 </style>
-<main><header><a class="pill" href="/admin">← Painel</a><a class="pill" href="/" target="_blank">Ver o site ↗</a></header><h1>Editar o site</h1><div>Escolha uma secção, altere e guarde.</div><nav aria-label="Secções"></nav><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
+<main><header><a class="pill" href="/" id="sair">← Sair do editor</a><a class="pill" href="/" target="_blank">Ver o site ↗</a></header><h1>Editar o site</h1><div>Escolha uma secção, altere e guarde.</div><nav aria-label="Secções"></nav><div id="app"></div></main><p id="msg" role="status">A carregar…</p>
 <script src="/cms.js"></script>
 <script>
 const NAMES={como:'Como pedir',perguntas:'Perguntas frequentes',inicio:'Início',servicos:'Serviços',obras:'Obras',sobre:'Sobre nós',como:'Como pedir',perguntas:'Perguntas frequentes',contacto:'Contacto',candidaturas:'Candidaturas',orcamento:'Pedir orçamento',partilhar:'Partilhar','404':'Página não encontrada'};
@@ -51,7 +51,11 @@ function photoCard(key,v,isNew){
   card.append(el('div',{className:'row'},ok,other));
   return card;
 }
+const sair=()=>{try{sessionStorage.removeItem('adm')}catch(e){}return fetch('/api/logout',{method:'POST'}).catch(()=>{})};
+document.getElementById('sair').onclick=async e=>{e.preventDefault();await sair();location.href='/'};
 (async()=>{
+  let entrou=false;try{entrou=sessionStorage.getItem('adm')==='1'}catch(e){}
+  if(!entrou){await sair();msg('Entre no painel pelo ícone da pessoa, no topo do site.');return}
   if(!(await fetch('/api/me')).ok){msg('Inicie sessão no painel para editar.');return}
   const [page,res]=await Promise.all([fetch('/index.html'),fetch('/api/content')]);
   if(!res.ok){msg('Não foi possível carregar o conteúdo.');return}

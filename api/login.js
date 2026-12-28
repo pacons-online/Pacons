@@ -14,8 +14,9 @@ export default async function handler(req, res) {
     if (!user) return res.status(401).json({ ok: false });
     const token = randomBytes(32).toString('hex');
     await sql`insert into admin_sessions (token_hash, admin_id, expires_at)
-      values (${hash(token)}, ${user.id}, now() + interval '8 hours')`;
-    res.setHeader('Set-Cookie', cookie(token, 28800));
+      values (${hash(token)}, ${user.id}, now() + interval '1 hour')`;
+    // cookie de sessão: desaparece ao fechar o navegador
+    res.setHeader('Set-Cookie', cookie(token, 3600).replace(/; Max-Age=\d+/, ''));
     res.status(200).json({ ok: true });
   } catch (error) {
     console.error(error);
